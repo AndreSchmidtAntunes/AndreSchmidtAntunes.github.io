@@ -32,7 +32,7 @@
 }
 
 .window-content :is(h1, h3)         { color: var(--orange);     }
-.window-content :is(h2, h4, h5, h6) { color: var(--light-blue-grey); }
+.window-content :is(h2, h4, h5, h6) { color: var(--pink); }
 
 .window-content h1 { font-size: 3.5em;   }
 .window-content h2 { font-size: 2.125em; }
@@ -86,8 +86,7 @@
 
 .window-content li::before {
     content: '★';
-    color: #ca88a4;
-    text-shadow: #0f1c2e 0.35cqh 0.35cqh 0;
+    color: var(--pink);
     text-align: left;
     margin-left: -.5em;
     padding-right: .5em;
@@ -110,6 +109,7 @@
 .desktop .window-content .inline-frame {
     width: auto;
     height: auto;
+    max-width: 90%;
     display: inline-block;
     max-height: var(--frame-h, 8em);
 }
