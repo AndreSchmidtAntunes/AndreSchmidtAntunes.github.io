@@ -100,6 +100,7 @@ body {
 	position: absolute;
 	width: 100dvw;
 	user-select: none;
+	pointer-events: none;
 	
 	> #wallpaper {
 		position: relative;

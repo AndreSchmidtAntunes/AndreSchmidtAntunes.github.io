@@ -19,10 +19,10 @@
     </p>
     <p>
         To make this project, I was tasked with writing a short story and to develop a playable prototype for it.
-        In total the project was given 4 weeks from planning to final product. <br><br>
-        <img class="inline-frame large" src="resources/images/gifs/spout-clip0.gif">
-    
+        In total the project was given 4 weeks from planning to final product.
     </p>
+    <img class="inline-frame large" src="resources/images/gifs/spout-clip0.gif">
+    
     <div style="width: 100%; background-color: var(--orange); padding-block: 0.5em;">
         <h2 style="color: var(--bg); margin-top: 0.5em;">PROCESS</h2>
         <div style="align-self: center; font-size: 2em;">
@@ -35,10 +35,11 @@
     <p>
         I created my own 3D sprite component to render sprites in 3D space,
         providing control of how the sprite follows the camera, the z-offset of the sprite in 3D space,
-        and general 2D transformation values. <br><br>
-        <img class=" inline-frame large" src="resources/images/Spout-Billboard-component-screenshot.png" alt="">
+        and general 2D transformation values.
     </p>
-<pre><code class="language-csharp" data-constants="CameraPosition, CameraForward">void UpdateBillboardState() {
+    <img class=" inline-frame large" src="resources/images/Spout-Billboard-component-screenshot.png" alt="">
+    
+    <pre><code class="language-csharp" data-constants="CameraPosition, CameraForward">void UpdateBillboardState() {
     if (!m_camera || !m_billboardVisual) return;
 
     Vector3 look_target = m_camera.transform.position;
@@ -62,15 +63,16 @@
 }</code></pre>
     <p>
         I used my 3D sprite system to create a rudimentary text box as part of the world-building aspect of this module.
-        <br><br>
-        <img class=" inline-frame large" src="resources/images/Spout-Dialogue-component-screenshot.png" alt="">
     </p>
+    <img class=" inline-frame large" src="resources/images/Spout-Dialogue-component-screenshot.png" alt="">
+    
     <p>
         It has 3 modes; text cycling through a list and resetting, cycling every message in the list
-        but then looping the final one, and one that picks a message at random with no back-to-back repeats. <br><br>
-        <video class="inline-frame large" autoplay muted loop playsinline src="resources/videos/projects/spout/Spout-Dialogue-showcase.webm"></video>
+        but then looping the final one, and one that picks a message at random with no back-to-back repeats.
     </p>
-<pre class="line-numbers"><code class="language-csharp" data-constants="Cycle, RepeatLast, CycleRandom">private void CycleLines() {
+    <video class="inline-frame large" autoplay muted loop playsinline src="resources/videos/projects/spout/Spout-Dialogue-showcase.webm"></video>
+    
+    <pre class="line-numbers"><code class="language-csharp" data-constants="Cycle, RepeatLast, CycleRandom">private void CycleLines() {
 
     current_line = m_dialogueType switch {
         DialogueType.Cycle =>  
@@ -95,10 +97,10 @@
     
     <h3>materials and shaders</h3>
     <p>
-        All the materials and textures for this project were created using shader-graph. <br><br>
-        <img class="inline-frame max-width" src="resources/images/Spout-Materials-preview-screenshot.png" alt="">
-        <img class="inline-frame max-width" src="resources/images/Spout-Silk-Material-Nodes.png" alt="">
+        All the materials and textures for this project were created using shader-graph.
     </p>
+    <img class="inline-frame max-width" src="resources/images/Spout-Materials-preview-screenshot.png" alt="">
+    <img class="inline-frame max-width" src="resources/images/Spout-Silk-Material-Nodes.png" alt="">
     <p>
         I tried to invoke an illustrated vibe with these materials by breaking up the straight surfaces. The materials
         use a mixture of their surface normals alongside the view angle of the camera to create inperfections in the
@@ -109,9 +111,9 @@
     <p>
         The water shader uses layers of scrolling noise to create a base for the flowing water. It then uses a depth
         mask to make the water more visible the further in you are looking, which gives a sense of depth. To create some
-        contact foam, I clamp the depth mask to near the surface of the water, and shade that as white. <br><br>
-        <img class="inline-frame large" src="resources/images/gifs/spout-water-shader-editor-showcase.gif" alt="">
+        contact foam, I clamp the depth mask to near the surface of the water, and shade that as white.
     </p>
+    <img class="inline-frame large" src="resources/images/gifs/spout-water-shader-editor-showcase.gif" alt="">
     
     <p>The effect of the water appearing and disappearing is done with a mixture of 2 methods:</p>
     <ul>

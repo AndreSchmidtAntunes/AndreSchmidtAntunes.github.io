@@ -1,6 +1,7 @@
 import {generateHash, IsPortrait} from "../utils.js";
 
 const desktopScreenE = document.getElementById('screen');
+
 export const windowsContainer = document.getElementById('windows-container');
 
 let windowOrderList = [];
@@ -58,24 +59,24 @@ export function spawnWindow(strFileName) {
                 if (windowElement === windowsContainer.firstElementChild) {
                     putOnTop(windowElement, 0);
                 }
-                
+
                 const handlers = {
-                    '.minimize': (button) => 
+                    '.minimize': (button) =>
                         minimizeWindow(windowElement),
-                    '.maximise': (button) => 
+                    '.maximise': (button) =>
                         toggleMaximized(button, windowElement),
-                    '.close'   : (button) => 
+                    '.close'   : (button) =>
                         closeWindow(windowElement),
                 };
 
                 for (const [selector, handler] of Object.entries(handlers)) {
                     const button = windowElement.querySelector(selector);
-                    if (button) 
+                    if (button)
                         button.addEventListener('pointerdown',()=>handler(button));
-                    else 
+                    else
                         console.warn(`button ${selector} is null while loading window: ${windowElement}`);
                 }
-                
+
                 windowsContainer.dispatchEvent(
                     new CustomEvent("window-spawned", {
                         detail: windowElement
@@ -103,15 +104,15 @@ function toggleMaximized(button, windowElement) {
     if (IsPortrait()) {
         if (isMaximized) // store the scroll state before maximizing.
             storedScrollTop = windowsContainer.scrollTop;
-        
+
         windowsContainer.classList.toggle('scroll', !isMaximized);
         windowsContainer.scrollTop = 0;
         putOnTop(isMaximized ? windowElement : windowsContainer.firstElementChild, 200,
-        ()=> {
-            // set the scroll state every frame of un-maximizing.
-            if (!isMaximized)
-                windowsContainer.scrollTop = storedScrollTop;
-        });
+            ()=> {
+                // set the scroll state every frame of un-maximizing.
+                if (!isMaximized)
+                    windowsContainer.scrollTop = storedScrollTop;
+            });
     }
     else {
         windowElement.classList.add('animating');
@@ -147,10 +148,10 @@ function putOnTop(win, animTime, onTick) {
                 { transformOrigin: 'top left', transform: 'none' }],
             { duration: animTime, easing: 'ease', fill: 'both' }
         );
-        
+
         // Run the given onTick() function every frame of the put-on-top animation
         function update() {
-                onTick?.();
+            onTick?.();
 
             if (anim.playState === "running") {
                 requestAnimationFrame(update);
@@ -198,7 +199,7 @@ function initDragElement(window) {
     var element = null;
 
     var titlebar = getTitlebarTitle(window);
-    
+
     window.addEventListener("pointerdown", ()=> {
         setActiveWindow(window);
     });
@@ -286,7 +287,8 @@ function initResizeElement(windowElement) {
     if (!windowElement) return;
 
     var element = null;
-    var startX, startY, startWidth, startHeight;
+    var startX, startY, startWidth, startHeight, startLeft, startTop;
+    var cqwStartWidth, cqhStartHeight, cqwStartLeft, cqhStartTop;
 
     var right = document.createElement("div");
     right.className = "resizer-right";
@@ -303,14 +305,54 @@ function initResizeElement(windowElement) {
     windowElement.appendChild(bottom);
     bottom.addEventListener("pointerdown", initDrag, false);
     bottom.parentWindow = windowElement;
+    
+    var left = document.createElement("div");
+    left.className = "resizer-left";
+    left.classList.add("draggable");
 
-    var both = document.createElement("div");
-    both.className = "resizer-both";
-    windowElement.appendChild(both);
-    both.classList.add("draggable");    
+    windowElement.appendChild(left);
+    left.addEventListener("pointerdown", initDragInverse, false);
+    left.parentWindow = windowElement;
 
-    both.addEventListener("pointerdown", initDrag, false);
-    both.parentWindow = windowElement;
+    var top = document.createElement("div");
+    top.className = "resizer-top";
+    top.classList.add("draggable");
+
+    windowElement.appendChild(top);
+    top.addEventListener("pointerdown", initDragInverse, false);
+    top.parentWindow = windowElement;
+
+    // var bottomLeft = document.createElement("div");
+    // bottomLeft.className = "resizer-bottomLeft";
+    // windowElement.appendChild(bottomLeft);
+    // bottomLeft.classList.add("draggable");
+    //
+    // bottomLeft.addEventListener("pointerdown", initDragInverse, false);
+    // bottomLeft.parentWindow = windowElement;
+
+    var bottomRight = document.createElement("div");
+    bottomRight.className = "resizer-bottomRight";
+    windowElement.appendChild(bottomRight);
+    bottomRight.classList.add("draggable");
+
+    bottomRight.addEventListener("pointerdown", initDrag, false);
+    bottomRight.parentWindow = windowElement;
+
+    var topLeft = document.createElement("div");
+    topLeft.className = "resizer-topLeft";
+    windowElement.appendChild(topLeft);
+    topLeft.classList.add("draggable");
+
+    topLeft.addEventListener("pointerdown", initDragInverse, false);
+    topLeft.parentWindow = windowElement;
+
+    // var topRight = document.createElement("div");
+    // topRight.className = "resizer-topRight";
+    // windowElement.appendChild(topRight);
+    // topRight.classList.add("draggable");
+    //
+    // topRight.addEventListener("pointerdown", initDrag, false);
+    // topRight.parentWindow = windowElement;
 
     function initDrag(e) {
         element = this.parentWindow;
@@ -333,7 +375,7 @@ function initResizeElement(windowElement) {
         if (IsPortrait()) {
             let pxHeight = startHeight + e.clientY - startY;
             let cqhHeight = (pxHeight / desktopScreenRect.height) * 100;
-            element.style.height = cqhHeight + "%";
+            element.style.height = cqhHeight + "cqh";
             return;
         }
 
@@ -364,6 +406,82 @@ function initResizeElement(windowElement) {
     function stopDrag() {
         document.documentElement.removeEventListener("pointermove", doDrag, false);
         document.documentElement.removeEventListener("pointerup", stopDrag, false);
+    }
+
+    function initDragInverse(e) {
+        element = this.parentWindow;
+
+        startX = e.clientX;
+        startY = e.clientY;
+        startWidth = parseInt(
+            document.defaultView.getComputedStyle(element).width,
+            10
+        );
+        startHeight = parseInt(
+            document.defaultView.getComputedStyle(element).height,
+            10
+        );
+
+        startLeft = parseInt(
+            document.defaultView.getComputedStyle(element).left,
+            10
+        );
+
+        startTop = parseInt(
+            document.defaultView.getComputedStyle(element).top,
+            10
+        );
+
+        cqwStartWidth = (startWidth / desktopScreenRect.width) * 100;
+        cqhStartHeight = (startHeight / desktopScreenRect.height) * 100;
+        cqwStartLeft = (startLeft / desktopScreenRect.width) * 100;
+        cqhStartTop = (startTop / desktopScreenRect.height) * 100;
+
+        document.documentElement.addEventListener("pointermove", doDragInverse, false);
+        document.documentElement.addEventListener("pointerup", stopDragInverse, false);
+    }
+
+    function doDragInverse(e) {
+        if (IsPortrait()) {
+            let pxHeight = startHeight + e.clientY - startY;
+            let cqhHeight = (pxHeight / desktopScreenRect.height) * 100;
+            element.style.height = cqhHeight + "cqh";
+            return;
+        }
+
+        let width = startWidth - e.clientX + startX;
+        let height = startHeight - e.clientY + startY;
+        
+        // clamps the resizing to be within the desktop screen
+        
+        const minWidth= parseInt(document.defaultView.getComputedStyle(element).minWidth,10);
+        const minHeight= parseInt(document.defaultView.getComputedStyle(element).minHeight,10);
+
+        let top = startTop + e.clientY - startY;
+        let left = startLeft + e.clientX - startX;
+
+        top = top.clamp(0, height - minHeight + top);
+        left = left.clamp(0, width - minWidth + left);
+
+        let cqhTop = (top / desktopScreenRect.height) * 100;
+        let cqwLeft = (left / desktopScreenRect.width) * 100;
+
+        width = width.clamp(0, startLeft + startWidth - left);
+        height = height.clamp(0, startTop + startHeight - top);
+
+        let cqwWidth = (width / desktopScreenRect.width) * 100;
+        let cqhHeight = (height / desktopScreenRect.height) * 100;
+        
+        element.style.width = cqwWidth + "cqw";
+        element.style.height = cqhHeight + "cqh";
+        
+        element.style.top = cqhTop + "cqh";
+        element.style.left = cqwLeft + "cqw";
+    }
+
+    function stopDragInverse() {
+        document.documentElement.removeEventListener("pointermove", doDragInverse, false);
+        document.documentElement.removeEventListener("pointerup", stopDragInverse, false);
     }
 }
 

@@ -80,17 +80,17 @@
 	text-decoration: underline;
 }
 
-pre:has(code.hljs) {
+pre:has(>code.hljs) {
 	border-radius: 2% 2% 2% 2%;
 	box-shadow: 0 1cqh 6cqh 0 rgb(0 0 0 / 0.25);
 	
-	border:2px solid var(--border-colour);
+	border:2px solid var(--border);
 	max-width: 100%;
 	margin-inline: 5%;
 	overflow: hidden;
 }
 
-pre code.hljs {
+.hljs {
 	text-align: start;
 	font-size: .75em !important;
 	line-height: 1.5em;
@@ -102,19 +102,19 @@ pre code.hljs {
 	font-variant-ligatures: common-ligatures;
 }
 
-pre code.hljs.numbered {
+.hljs.numbered {
 	counter-reset: line;
 	display: block;
 	padding-left: 0;
 }
 
-pre code.hljs.numbered .line {
+.hljs.numbered .line {
 	display: block;
 	position: relative;
 	padding-left: 2.5em;   /* space for the gutter */
 }
 
-pre code.hljs.numbered .line::before {
+.hljs.numbered .line::before {
 	counter-increment: line;
 	content: counter(line);
 	position: absolute;

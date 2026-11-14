@@ -3,28 +3,38 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     padding: 0;
 }
 
+pre:has(>#windows-container) {
+    max-width: 100%;
+    height: calc(100% - var(--taskbar-height));
+    margin-block: unset !important;
+    overflow: clip;
+    place-items: center;
+    -webkit-overflow-scrolling: touch;
+}
+
 #windows-container {
     --window-padding: .5cqh;
-    overflow-x: hidden;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: calc(100% - var(--taskbar-height));
-    box-sizing: border-box;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
 }
 
 .window {
-    --resizer-contact-area: 0.75cqw;
+    --resizer-contact-area: 1cqw;
     --resizer-contact-padding: 5px;
     --titlebar-size: calc(3.5cqh + var(--font-base));
     
+    flex: 0 1 auto;
     position: static;
-    display: block;
+    display: flex;
     flex-direction: column;
-    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    
     z-index: 3;
     transform: none;
     
@@ -33,16 +43,17 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
 }
 
 .mobile #windows-container {
-    padding-inline: var(--window-padding);
-    row-gap: var(--window-padding); 
+    padding-inline: unset;
+    /*gap: var(--window-padding) !important; */
+    width: calc(100% - 2 * var(--window-padding));
     
     .window {
-        width: 100% !important;
+        width: unset !important;
         max-height: calc(97cqh - var(--taskbar-height));
     }
 }
 
-.mobile #windows-container:has(.window-maximized) {
+.mobile #windows-container:has(>.window-maximized) {
     overflow: hidden;
     height: 100%;
     --taskbar-height: 0 !important;
@@ -56,11 +67,17 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     position: relative;
     height: var(--titlebar-size);
     z-index: 3;
-    align-items: center;
+    
+    flex: 0 0 auto;
+    
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
     
     .window-title {
-        flex: 1;
+        flex: 1 1 auto;
         width: fit-content;
         height: 100%;
         padding-left: 1cqh;
@@ -69,34 +86,38 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
         text-overflow: ellipsis;
         text-align: left;
     }
-}
-
-.window > .window-titlebar > .control-buttons-container {
-    width: fit-content;
-    display: flex;
     
-    > .control-button {
-        flex: 1;
-        pointer-events: none;
-        height: var(--titlebar-size);
+    .control-buttons-container {
+        flex: 0 0 auto;
+        width: fit-content;
         
-        display: flex !important;
+        display: flex;
         
-        > button {
-            pointer-events: auto;
-            width: calc(var(--titlebar-size) + (var(--button-padding) * 2));
+        > .control-button {
+            flex: 1;
+            pointer-events: none;
             height: var(--titlebar-size);
-            aspect-ratio: 1;
-            cursor: pointer;
+            
+            display: flex !important;
+            
+            > button {
+                pointer-events: auto;
+                width: calc(var(--titlebar-size) + (var(--button-padding) * 2));
+                height: var(--titlebar-size);
+                aspect-ratio: 1;
+                cursor: pointer;
+            }
         }
     }
 }
+
 
 /* TODO: App Icon Left of Title Text */
 
 .window > .window-content {
     position: relative;
-    height: calc(100% - var(--titlebar-size) - (2 * var(--border-width)));
+    align-self: stretch;
+    flex: 1 1 auto;
 }
 
 /* ---- Window Internal Logic ---- */
@@ -109,7 +130,7 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     position: absolute !important;
     transition: margin 0.1s ease-out;
     margin: 0 !important;
-    display: block !important;
+    /*display: block !important;*/
     border: hidden !important;
     overscroll-behavior: contain !important;
     
@@ -122,7 +143,15 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     min-height: 100% !important;
     height: 100% !important;
     
-    .window-titlebar, .resizer-bottom, .resizer-both, .resizer-right {
+    .window-titlebar, 
+    .resizer-left, 
+    .resizer-right, 
+    .resizer-top, 
+    .resizer-bottom, 
+    .resizer-bottomLeft, 
+    .resizer-bottomRight, 
+    .resizer-topRight, 
+    .resizer-topLeft {
         pointer-events: none !important;
     }
     
@@ -137,7 +166,7 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     }
     
     .window-title {
-        padding-top: 2cqh !important;
+        /*padding-top: .825cqh !important;*/
         padding-left: 1.5cqw !important;
     }
 }
@@ -152,19 +181,29 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     height: calc(var(--window-padding, 0) * 3);
     background: transparent;
     position: absolute;
+    top: 100%;
     cursor: row-resize;
-    
     transform: translateX(calc(-1 * var(--resizer-contact-padding))) translateY(-50%);
 }
 
+.window .resizer-top,
+.window .resizer-left,
 .window .resizer-right,
-.window .resizer-both {
+.window .resizer-bottomLeft,
+.window .resizer-topLeft,
+.window .resizer-topRight,
+.window .resizer-bottomRight {
     pointer-events: none;
 }
 
-#windows-container > .window:last-child .resizer-bottom {
-    pointer-events: none;
-    display: none;
+#windows-container > .window:last-child {
+    flex: 1 1 auto !important;
+    margin-bottom: var(--window-padding) !important;
+    
+    .resizer-bottom {
+        pointer-events: none;
+        display: none;
+    }
 }
 
 /* NOSELECT */
@@ -214,7 +253,19 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
     .window .resizer-bottom {
         z-index: -2;
         height: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        cursor: s-resize;
+    }
+    
+    .window .resizer-top {
+        z-index: -2;
+        pointer-events: auto;
+        width: calc(100% + (2 * var(--resizer-contact-padding)));
+        height: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        background: transparent;
+        position: absolute;
+        top: 0;
         cursor: n-resize;
+        transform: translateX(calc(-1 * var(--resizer-contact-padding))) translateY(-50%);
     }
     
     .window .resizer-right {
@@ -227,11 +278,40 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
         right: 0;
         top: 0;
         cursor: e-resize;
-        
         transform: translateY(calc(-1 * var(--resizer-contact-padding))) translateX(50%);
     }
     
-    .window .resizer-both {
+    .window .resizer-left {
+        z-index: -2;
+        pointer-events: auto;
+        width: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        height: calc(100% + (2 * var(--resizer-contact-padding)));
+        background: transparent;
+        position: absolute;
+        left: 0;
+        top: 0;
+        cursor: w-resize;
+        
+        transform: translateY(calc(-1 * var(--resizer-contact-padding))) translateX(-50%);
+        
+    }
+    
+    .window .resizer-bottomLeft {
+        z-index: -1;
+        pointer-events: auto;
+        width: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        aspect-ratio: 1;
+        
+        background: transparent;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        
+        cursor: sw-resize;
+        transform: translate(-50%, 50%);
+    }
+    
+    .window .resizer-bottomRight {
         z-index: -1;
         pointer-events: auto;
         width: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
@@ -246,8 +326,38 @@ html, body, div, h1, h2, h3, h4, h5, h6, p, a, blockquote, pre, code, hr, img, f
         transform: translate(50%, 50%);
     }
     
+    .window .resizer-topLeft {
+        z-index: -1;
+        pointer-events: auto;
+        width: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        aspect-ratio: 1;
+        
+        background: transparent;
+        position: absolute;
+        left: 0;
+        top: 0;
+        
+        cursor: nw-resize;
+        transform: translate(-50%, -50%);
+    }
+    
+    .window .resizer-topRight {
+        z-index: -1;
+        pointer-events: auto;
+        width: calc(var(--resizer-contact-area) + (var(--resizer-contact-padding) * 2));
+        aspect-ratio: 1;
+        
+        background: transparent;
+        position: absolute;
+        right: 0;
+        top: 0;
+        
+        cursor: ne-resize;
+        transform: translate(50%, -50%);
+    }
+    
     /* Every window (including the last) can be resized from the bottom */
-    #windows-container > .window:last-child .resizer-bottom {
+    #windows-container > .window:last-child :has(.resizer-bottom, .resizer-top) {
         pointer-events: auto;
         display: block;
     }

@@ -1,71 +1,59 @@
 
 :root {
-    --bg: #223143;
-    --secondary-bg-colour: #3a6134;
-    --orange: #ca9a88;
-    --light-blue: #88A4CAFF;
-    --border-colour: #181920;
-    --grey: #656e80;
-    --border-width: 0.4cqh;
+	--bg: #223143;
+	--bg-secondary: #344e61;
+    --border: #181920;
+    --red: #e18383;
+	--orange: #ca9a88;
+	--blue-grey: #597695;
+	--light-blue-grey: #88a4caff;
+	--lighter-blue-grey: #adc5ec;
+	--grey: #656e80;
+	--border-width: 0.4cqh;
 }
 
 .window {
+    border: var(--border) solid var(--border-width);
     font-family: 'caskaydiaCove', monospace;
-    
-    background-color: var(--bg);
-    text-align: center;
+	background-color: var(--bg);
+	text-align: center;
 }
 
 .window > .window-titlebar {
-    background-color: var(--secondary-bg-colour);
-    border: var(--border-colour) solid var(--border-width);
     border-bottom: none;
-    color: #BCFF89BA;
+    
+    color: var(--lighter-blue-grey);
+    background-color: var(--bg-secondary);
+    
+    .window-title {
+        font-size: .8em;
+	    align-content: center;
+    }
 }
 
 .window .control-button > button {
-    --button-padding: 0.75cqh;
-    font-family: 'caskaydiaCove', monospace;
-    border: none;
-    text-align: center;
-    font-size: 75%;
-    
-    color: var(--bg);
-    font-weight: bolder;
-    
-    &.minimize {
-        background-color: #588e58;
-    }
-
-    &.maximise {
-        background-color: #BCFF89BA;
-    }
-
-    &.close {
-        background-color: rgb(220 98 87);
-    }
+	--button-padding: 0.75cqh;
+	font-family: 'caskaydiaCove', monospace;
+	border: none;
+	text-align: center;
+	font-size: 75%;
+	
+	color: var(--bg);
+	font-weight: bolder;
+	
+	&.minimize {
+		background-color: var(--blue-grey);
+	}
+	
+	&.maximise {
+		background-color: var(--lighter-blue-grey);
+	}
+	
+	&.close {
+		background-color: var(--red);
+	}
 }
 
 .active-window {
-    box-shadow: #0D062775 1cqh 1cqh;
-}
-
-.window-content {
-    scrollbar-color: #88A4CAFF transparent;
-    scrollbar-track-color: transparent;
-}
-
-.window-content::-webkit-scrollbar {
-    width: 14px;
-}
-
-.window-content::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.window-content::-webkit-scrollbar-thumb {
-    background: #555866;
-    border-radius: 8px;
-    border: 3px solid transparent;
-    background-clip: content-box;
+	box-shadow: #0d062775 1cqh 1cqh;
 }
