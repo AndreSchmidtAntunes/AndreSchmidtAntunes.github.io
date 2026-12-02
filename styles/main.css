@@ -26,15 +26,17 @@ body {
 	background-color: #000000;
 }
 
-.scroll {
-	overflow-y: scroll !important;
+.auto-scroll {
+	overflow-y: auto !important;
 	> * {
 		touch-action: pan-y;
 	}
 }
 
 #top-div {
-	--safe-area-padding: 0;
+	--safe-area-padding-inline: 0;
+	--safe-area-padding-bottom: 0;
+	--safe-area-padding-top: 0;
 	
 	display: flex;
 	align-items: flex-start;
@@ -42,7 +44,7 @@ body {
 	width: 100%;
 	min-height: 100dvh;
 	box-sizing: border-box;
-	padding: var(--safe-area-padding);
+	padding: var(--safe-area-padding-top) var(--safe-area-padding-inline) var(--safe-area-padding-bottom);
 	
 	> .body-container {
 		position: relative;
@@ -214,9 +216,11 @@ body {
 /* ---- Desktop Mode ---- */
 
 .desktop {
-	
 	#top-div {
-		--safe-area-padding: 10cqh;
+		--safe-area-padding: 1.5cqh;
+		--safe-area-padding-inline: var(--safe-area-padding);
+		--safe-area-padding-bottom: 9.5cqh;
+		--safe-area-padding-top: var(--safe-area-padding);
 		height: 100dvh;
 		
 		> .body-container {
@@ -224,7 +228,7 @@ body {
 			height: auto;
 			max-width: max(
 					0px,
-					(100dvh - (var(--safe-area-padding) * 2)) * var(--desktop-aspect-ratio)
+					(100dvh - var(--safe-area-padding-top) - var(--safe-area-padding-bottom)) * var(--desktop-aspect-ratio)
 			);
 			aspect-ratio: var(--desktop-aspect-ratio);
 			background-color: #ffffff;

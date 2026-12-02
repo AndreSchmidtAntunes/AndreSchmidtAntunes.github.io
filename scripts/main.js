@@ -9,5 +9,3 @@ initDesktopFeatures();
 initContent(windowsContainer);
 
 spawnWindow('spout.html');
-// spawnWindow('welcome.html');
-// spawnWindow('projects.html');
