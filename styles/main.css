@@ -70,7 +70,7 @@ body {
 				container-type: size;
 				background-color: rgb(72, 255, 0);
 				
-				--font-mult: 3cqh;
+				--font-mult: 2.65cqh;
 				--font-base: 0px;
 				font-size: var(--font-mult);
 				

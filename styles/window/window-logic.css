@@ -80,11 +80,9 @@ pre:has(>#windows-container) {
         flex: 1 1 auto;
         width: fit-content;
         height: 100%;
-        padding-left: 1cqh;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        text-align: left;
     }
     
     .control-buttons-container {
