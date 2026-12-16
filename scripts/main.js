@@ -8,4 +8,4 @@ initDeskLayers();
 initDesktopFeatures();
 initContent(windowsContainer);
 
-spawnWindow('spout.html');
+spawnWindow('spout');

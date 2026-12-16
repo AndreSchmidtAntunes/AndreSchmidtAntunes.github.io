@@ -78,7 +78,7 @@ body {
 					--taskbar-height: calc(6cqh + var(--font-base));
 				}
 				
-				.text-small     { font-size: calc(var(--font-mult) * 0.8 + var(--font-base)); }
+				.text-small     { font-size: calc(var(--font-mult) * 0.80 + var(--font-base)); }
 				.text-normal    { font-size: calc(var(--font-mult)        + var(--font-base)); }
 				.text-large     { font-size: calc(var(--font-mult) * 1.60 + var(--font-base)); }
 				.text-xl        { font-size: calc(var(--font-mult) * 2.30 + var(--font-base)); }

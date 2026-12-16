@@ -14,23 +14,24 @@ const screenResizeObserver = new ResizeObserver((entries) => {
 });
 screenResizeObserver.observe(document.body); // TODO: set to viewport
 
-export function spawnWindow(strFileName) {
+export function spawnWindow(name) {
     var windowElement = document.createElement('div');
 
     windowElement.className = 'window';
-    windowElement.id = generateHash(strFileName).toString();
+    windowElement.id = generateHash(name).toString();
 
     windowsContainer.appendChild(windowElement);
 
     const windowBasePath = "resources/html/core/window-base.html"
-    const windowsDirectory = windowBasePath + "/../../windows/";
+    const desktopFilePath = "resources/desktop/"
+    const desktopFileContentFile = "content.html"
 
     // Load base window div
     $(windowElement).load(windowBasePath, function () {
         var windowContent = windowElement.querySelector(".window-content");
 
         // Load inner content into the base div
-        $(windowContent).load(windowsDirectory + strFileName,
+        $(windowContent).load(desktopFilePath + name + "/" + desktopFileContentFile,
             function () { // On Content Finished Loading
 
                 // Set window Title
