@@ -1,10 +1,10 @@
 {
     "windows": {
       "spout": {
-        "content": "resources/html/windows/spout.html",
-        "desktop-name": "Unity-Proj-Spout.txt",
-        "desktop-icon": "resources/images/desktop-icons/spout.webp",
-        "desktop-position": [2, 4]
+        "content": "resources/desktop/spout/content.html",
+        "desktop-name": "spout-project.txt",
+        "desktop-icon": "resources/desktop/spout/icon.webp",
+        "desktop-position": [2, 3]
       }
     }
 } 

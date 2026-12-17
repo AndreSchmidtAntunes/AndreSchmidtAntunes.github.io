@@ -18,6 +18,8 @@
     font-family: 'caskaydiaCove', monospace;
 	background-color: var(--bg);
 	text-align: center;
+	
+	transform-origin: center !important;
 }
 
 .window > .window-titlebar {

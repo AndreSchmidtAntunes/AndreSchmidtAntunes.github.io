@@ -2,6 +2,7 @@
 @import url('window/window-logic.css');
 @import url('window/window-style.css');
 @import url('window/window-content.css');
+@import url('window/window-animations.css');
 @import url('desk-animations.css');
 
 :root {
@@ -163,6 +164,74 @@ body {
 			color: rgb(20 20 41);
 			font-weight: bold;
 			font-size: .65em;
+		}
+	}
+}
+
+.absolute-fill-parent {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#desktop-icons-container {
+	display: grid;
+	height: calc(100% - var(--taskbar-height));
+	
+	--rows: 7;
+	--columns: 10;
+	
+	grid-template-rows: repeat(var(--rows), 1fr);
+	grid-template-columns: repeat(var(--columns), 1fr);
+	gap: 1cqh;
+	
+	.desktop-icon {
+		display: flex;
+		flex-direction: column;
+		place-items: center;
+		align-content: center;
+		cursor: pointer;
+		height: fit-content;
+		margin: -.5cqh;
+		padding: .5cqh;
+		
+		img {
+			min-height: 0;
+			flex: 0 1 auto;
+			height: auto;
+			width:70%;
+			aspect-ratio: 1;
+		}
+		
+		p {
+			margin: 0;
+			flex: 0 0 auto;
+			display: block;
+			text-align: center;
+			
+			font-family: dogicapixel, monospace;
+			
+			font-size: 1.35cqh;
+			line-height: 2cqh;
+			color: white;
+			
+			--outline-thickness: .18cqh;
+			--outline-negative-thickness: -.18cqh;
+			--outline-color: rgb(46 98 112 / 0.53);
+			
+			text-shadow: 0 var(--outline-thickness) 0 var(--outline-color), 0 var(--outline-negative-thickness) 0 var(--outline-color), var(--outline-thickness) 0 0 var(--outline-color), var(--outline-negative-thickness) 0 0 var(--outline-color);
+		}
+		
+		&:hover {
+			background-color: rgb(44 132 198 / 0.46);
+			background-blend-mode: multiply;
+		}
+		
+		&:active {
+			background-color: rgb(25 114 172 / 0.42);
+			background-blend-mode: multiply;
+			transform: translateY(.25cqh);
 		}
 	}
 }

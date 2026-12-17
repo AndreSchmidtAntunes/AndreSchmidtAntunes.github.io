@@ -1,0 +1,28 @@
+.window {
+    transform-origin: center;
+    
+    &.open-animation { animation: windowOpen 315ms ease-out both; }
+    &.close-animation { animation: closeOpen 170ms ease-out both; }
+    &.alert-animation { animation: windowAlert 375ms linear(0, 1.5 25%, 0.75 50%, 1.125 75%, 1 100%) both; }
+}
+
+/* --- keyframes --- */
+
+@keyframes windowOpen {
+    0%   { scale: .6;    opacity: 0; }
+    40%  { scale: 1.12;  opacity: 1; }
+    65%  { scale: .96;               }
+    85%  { scale: 1.02;              }
+    100% { scale: 1;                 }
+}
+
+
+
+@keyframes windowAlert {
+    from { rotate: 12deg; }
+    to   { rotate: 0deg; }
+}
+@keyframes closeOpen {
+    0%   { scale: 1;                 }
+    100% { scale: 0;    opacity: 0; }
+}

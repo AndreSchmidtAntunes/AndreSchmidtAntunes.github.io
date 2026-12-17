@@ -2,6 +2,8 @@ import {generateHash, IsPortrait} from "../utils.js";
 
 const desktopScreenE = document.getElementById('screen');
 
+export const windowListData = JSON.parse(await (await fetch('resources/json/window-list.json')).text());
+
 export const windowsContainer = document.getElementById('windows-container');
 
 let windowOrderList = [];
@@ -14,24 +16,41 @@ const screenResizeObserver = new ResizeObserver((entries) => {
 });
 screenResizeObserver.observe(document.body); // TODO: set to viewport
 
-export function spawnWindow(name) {
-    var windowElement = document.createElement('div');
+export function spawnOrFocusWindow(name) {
+    let windowElement = document.getElementById(generateHash(name).toString());
+    
+    if (windowElement) {
+        setActiveWindow(windowElement);
+        playAnimation(windowElement, "alert-animation");
+        // playAlertAnimation(windowElement);
+    }
+    else {
+        windowElement = spawnWindow(name);
+        playAnimation(windowElement, "open-animation");
+    }
+}
 
+export function spawnWindow(name) {
+    let windowElement = document.createElement('div');
+    
+    const windowData = windowListData.windows[name];
+    if (!windowData || !windowData.content) return;
+
+    const windowContentPath = windowData.content;
+    
+    console.log(windowData)
+    
     windowElement.className = 'window';
     windowElement.id = generateHash(name).toString();
 
     windowsContainer.appendChild(windowElement);
-
-    const windowBasePath = "resources/html/core/window-base.html"
-    const desktopFilePath = "resources/desktop/"
-    const desktopFileContentFile = "content.html"
-
+    
     // Load base window div
-    $(windowElement).load(windowBasePath, function () {
+    $(windowElement).load("resources/html/core/window-base.html", function () {
         var windowContent = windowElement.querySelector(".window-content");
 
         // Load inner content into the base div
-        $(windowContent).load(desktopFilePath + name + "/" + desktopFileContentFile,
+        $(windowContent).load(windowContentPath,
             function () { // On Content Finished Loading
 
                 // Set window Title
@@ -90,11 +109,18 @@ export function spawnWindow(name) {
             }
         );
     });
+
+    return windowElement;
 }
 
 function closeWindow(windowElement) {
     windowOrderList.splice(windowOrderList.indexOf(windowElement.id.toString()), 1);
-    windowElement.remove(); //TODO: Create window close animation
+    
+
+    setTimeout(() => {
+        windowElement.remove();
+    }, 500);
+    playAnimation(windowElement, "close-animation");
 }
 
 let storedScrollTop = 0;
@@ -323,14 +349,6 @@ function initResizeElement(windowElement) {
     top.addEventListener("pointerdown", initDragInverse, false);
     top.parentWindow = windowElement;
 
-    // var bottomLeft = document.createElement("div");
-    // bottomLeft.className = "resizer-bottomLeft";
-    // windowElement.appendChild(bottomLeft);
-    // bottomLeft.classList.add("draggable");
-    //
-    // bottomLeft.addEventListener("pointerdown", initDragInverse, false);
-    // bottomLeft.parentWindow = windowElement;
-
     var bottomRight = document.createElement("div");
     bottomRight.className = "resizer-bottomRight";
     windowElement.appendChild(bottomRight);
@@ -346,14 +364,6 @@ function initResizeElement(windowElement) {
 
     topLeft.addEventListener("pointerdown", initDragInverse, false);
     topLeft.parentWindow = windowElement;
-
-    // var topRight = document.createElement("div");
-    // topRight.className = "resizer-topRight";
-    // windowElement.appendChild(topRight);
-    // topRight.classList.add("draggable");
-    //
-    // topRight.addEventListener("pointerdown", initDrag, false);
-    // topRight.parentWindow = windowElement;
 
     function initDrag(e) {
         element = this.parentWindow;
@@ -484,6 +494,19 @@ function initResizeElement(windowElement) {
         document.documentElement.removeEventListener("pointermove", doDragInverse, false);
         document.documentElement.removeEventListener("pointerup", stopDragInverse, false);
     }
+}
+
+
+// Animation
+
+const animationClasses = ["open-animation", "alert-animation", "close-animation"];
+
+function playAnimation(el, animationClassName) {
+    el.classList.remove(animationClassName);
+    animationClasses.forEach(animationClass => el.classList.remove(animationClass));
+    
+    void el.offsetWidth; // forces a reflow; without this the remove/add gets batched and nothing restarts
+    el.classList.add(animationClassName);
 }
 
 // Helper
