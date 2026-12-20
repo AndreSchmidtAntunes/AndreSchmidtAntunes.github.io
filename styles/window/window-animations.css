@@ -1,28 +1,32 @@
+
 .window {
     transform-origin: center;
-    
-    &.open-animation { animation: windowOpen 315ms ease-out both; }
-    &.close-animation { animation: closeOpen 170ms ease-out both; }
-    &.alert-animation { animation: windowAlert 375ms linear(0, 1.5 25%, 0.75 50%, 1.125 75%, 1 100%) both; }
+    &.open-animation  { animation: window-open-movement  190ms ease-out both; }
+    &.close-animation { animation: window-close-movement 130ms linear   both; }
+    &.alert-animation { animation: window-alert-movement 375ms linear   both; }
 }
 
 /* --- keyframes --- */
 
-@keyframes windowOpen {
-    0%   { scale: .6;    opacity: 0; }
-    40%  { scale: 1.12;  opacity: 1; }
-    65%  { scale: .96;               }
-    85%  { scale: 1.02;              }
-    100% { scale: 1;                 }
+@keyframes window-alert-movement {
+    0%   { rotate: 4deg;  filter:brightness(1.5); }
+    25%  { rotate: -2deg; filter:brightness(1);   }
+    50%  { rotate: 1deg;                          }
+    75%  { rotate: -.5deg;                        }
+    100% { rotate: 0deg;                          }
 }
 
-
-
-@keyframes windowAlert {
-    from { rotate: 12deg; }
-    to   { rotate: 0deg; }
+@keyframes window-open-movement {
+    0%   { scale: .6;    opacity: 0;              }
+    40%  { scale: 1.12;  opacity: 1;              }
+    65%  { scale: .96;                            }
+    85%  { scale: 1.01;                           }
+    100% { scale: 1;                              }
 }
-@keyframes closeOpen {
-    0%   { scale: 1;                 }
-    100% { scale: 0;    opacity: 0; }
+
+@keyframes window-close-movement {
+    0%   { scale: 1;                              }
+    26%  { scale: 0.55;                           }
+    53%  { scale: 0.45 0.1; opacity: 1;           }
+    100% { scale: 1.5 0; opacity: 0; filter: brightness(999); }
 }

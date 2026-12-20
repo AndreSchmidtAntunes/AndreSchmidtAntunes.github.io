@@ -18,7 +18,6 @@
     font-family: 'caskaydiaCove', monospace;
 	background-color: var(--bg);
 	text-align: center;
-	
 	transform-origin: center !important;
 }
 
@@ -38,7 +37,6 @@
 
 .window.window-maximized .window-title {
 	padding-left: unset;
-	
 	text-align: right;
 	padding-right: 1cqh;
 }
@@ -53,19 +51,9 @@
 	color: var(--bg);
 	font-weight: bolder;
 	
-	&.minimize {
-		background-color: var(--blue-grey);
-	}
-	
-	&.maximise {
-		background-color: var(--lighter-blue-grey);
-	}
-	
-	&.close {
-		background-color: var(--red);
-	}
+	&.minimize  { background-color: var(--blue-grey);           }
+	&.maximise  { background-color: var(--lighter-blue-grey);   }
+	&.close     { background-color: var(--red);                 }
 }
 
-.active-window {
-	box-shadow: #0d062775 1cqh 1cqh;
-}
+.active-window  { box-shadow: #0d062775 1cqh 1cqh; }

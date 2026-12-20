@@ -3,22 +3,11 @@
         opacity: var(--off-opacity);
         pointer-events: all;
     }
-
-    10% {
-        opacity: var(--turning-on-1-opacity);
-    }
-
-    50% {
-        opacity: var(--turning-on-2-opacity);
-    }
-
-    70% {
-        opacity: var(--turning-on-3-opacity);
-    }
-
-    90% {
-        opacity: var(--turning-on-3-opacity);
-    }
+    
+    10% { opacity: var(--turning-on-1-opacity); }
+    50% { opacity: var(--turning-on-2-opacity); }
+    70% { opacity: var(--turning-on-3-opacity); }
+    90% { opacity: var(--turning-on-3-opacity); }
 
     100% {
         opacity: var(--on-opacity);
@@ -32,13 +21,8 @@
         pointer-events: none;
     }
 
-    10% {
-        opacity: var(--turning-off-opacity);
-    }
-
-    90% {
-        opacity: var(--turning-off-opacity);
-    }
+    10% { opacity: var(--turning-off-opacity); }
+    90% { opacity: var(--turning-off-opacity); }
 
     100% {
         opacity: var(--off-opacity);

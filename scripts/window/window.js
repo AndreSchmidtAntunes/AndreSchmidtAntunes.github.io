@@ -496,16 +496,13 @@ function initResizeElement(windowElement) {
     }
 }
 
-
 // Animation
 
-const animationClasses = ["open-animation", "alert-animation", "close-animation"];
+const animationClasses = [ "open-animation", "alert-animation", "close-animation" ];
 
 function playAnimation(el, animationClassName) {
-    el.classList.remove(animationClassName);
     animationClasses.forEach(animationClass => el.classList.remove(animationClass));
-    
-    void el.offsetWidth; // forces a reflow; without this the remove/add gets batched and nothing restarts
+    void el.offsetWidth;
     el.classList.add(animationClassName);
 }
 

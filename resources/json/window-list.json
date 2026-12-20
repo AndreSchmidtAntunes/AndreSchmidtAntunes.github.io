@@ -5,6 +5,7 @@
         "desktop-name": "spout-project.txt",
         "desktop-icon": "resources/desktop/spout/icon.webp",
         "desktop-position": [2, 3]
-      }
+      },
+      ""
     }
 } 
