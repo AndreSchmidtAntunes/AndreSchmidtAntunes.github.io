@@ -14,7 +14,15 @@ img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
-	image-rendering: pixelated;
+	
+	image-rendering: -webkit-optimize-contrast; /* Safari < 13 */
+	image-rendering: crisp-edges;              /* Firefox */
+	image-rendering: pixelated;                /* Chrome, Edge, Safari 13+ */
+	-ms-interpolation-mode: nearest-neighbor;  /* IE */	
+	
+	-webkit-font-smoothing: none;
+	-moz-osx-font-smoothing: grayscale;
+	font-smooth: none;
 }
 
 html, body {
@@ -179,59 +187,102 @@ body {
 	display: grid;
 	height: calc(100% - var(--taskbar-height));
 	
-	--rows: 7;
-	--columns: 10;
-	
-	grid-template-rows: repeat(var(--rows), 1fr);
-	grid-template-columns: repeat(var(--columns), 1fr);
+	padding-inline: 2cqh;
+	padding-top: 2cqh;
 	gap: 1cqh;
+	
+	--cell-height: 12cqh;
+	
+	--cell-aspect-ratio: 1.12280701754;
+	grid-template-columns: repeat(auto-fill, calc(var(--cell-height) * var(--cell-aspect-ratio)));
+	grid-template-rows: repeat(auto-fill, var(--cell-height));
+	
+	justify-content: center;
+	align-content: center;
 	
 	.desktop-icon {
 		display: flex;
 		flex-direction: column;
 		place-items: center;
-		align-content: center;
 		cursor: pointer;
-		height: fit-content;
-		margin: -.5cqh;
-		padding: .5cqh;
+		margin: -1cqh;
+		padding: 1cqh;
 		
-		img {
+		color: white;
+		--outline-color: rgb(26 69 81 / 0.67);
+		
+		.desktop-icon-img {
 			min-height: 0;
 			flex: 0 1 auto;
-			height: auto;
-			width:70%;
+			
 			aspect-ratio: 1;
+			height:45%;
+			width: auto;
+			
+			display: block;
 		}
 		
 		p {
 			margin: 0;
 			flex: 0 0 auto;
-			display: block;
 			text-align: center;
-			
 			font-family: dogicapixel, monospace;
-			
 			font-size: 1.35cqh;
 			line-height: 2cqh;
-			color: white;
 			
+			padding-top:0.5cqh;
+			
+			white-space: wrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			
+			/* --- outline --- */
 			--outline-thickness: .18cqh;
-			--outline-negative-thickness: -.18cqh;
-			--outline-color: rgb(46 98 112 / 0.53);
-			
+			--outline-negative-thickness: calc(0px - var(--outline-thickness));
 			text-shadow: 0 var(--outline-thickness) 0 var(--outline-color), 0 var(--outline-negative-thickness) 0 var(--outline-color), var(--outline-thickness) 0 0 var(--outline-color), var(--outline-negative-thickness) 0 0 var(--outline-color);
 		}
 		
 		&:hover {
-			background-color: rgb(44 132 198 / 0.46);
 			background-blend-mode: multiply;
+			background: url('../resources/images/desktop/selected-icon-bg.webp') center / contain no-repeat;
+			image-rendering: pixelated;
+			
+			color: #21334e;
+			--outline-color: rgb(210 211 255 / 0.87);
 		}
 		
 		&:active {
-			background-color: rgb(25 114 172 / 0.42);
-			background-blend-mode: multiply;
 			transform: translateY(.25cqh);
+		}
+	}
+	
+	a.desktop-link-icon {
+		
+		text-decoration: none;
+		color: inherit;
+		
+		.desktop-icon-img {
+			
+			position: relative;
+			
+			&::after {
+				content: '';
+				position: absolute;
+				
+				top: -20%; right: -20%;
+				
+				aspect-ratio: 1;
+				width: 62.5%;
+				height: auto;
+				background: url('../resources/images/desktop/external-link-icon.webp') center / contain no-repeat;
+				image-rendering: pixelated;
+			}
+		}
+	}
+	
+	.desktop-link-icon:hover {
+		.desktop-icon-img::after {
+			top: -26%;	right: -26%;
 		}
 	}
 }
@@ -280,7 +331,6 @@ body {
 #img-90s-desk-pc-turning-on-1 { z-index: 997; }
 #img-90s-desk-pc-turning-on-2 { z-index: 996; }
 #img-90s-desk-pc-on { z-index: 995; }
-
 
 /* ---- Desktop Mode ---- */
 

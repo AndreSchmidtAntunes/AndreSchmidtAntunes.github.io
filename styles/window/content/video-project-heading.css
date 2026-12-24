@@ -7,7 +7,7 @@
 .window-content.preview-maximized { --stage: var(--v); --gap: 2cqh; }
 
 .preview-video-container { position: relative; height: var(--stage); overflow: hidden; z-index: -1;
-    video {
+    video,img {
         display: block; object-fit: cover; width: 100%; height: var(--v);
         translate: 0 calc((var(--stage) - var(--v)) * .5);
     }

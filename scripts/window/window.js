@@ -1,10 +1,9 @@
 import {generateHash, IsPortrait} from "../utils.js";
+import { getWindowContentDir } from "../desktop.js";
 
 const desktopScreenE = document.getElementById('screen');
 
-export const windowListData = JSON.parse(await (await fetch('resources/json/window-list.json')).text());
-
-export const windowsContainer = document.getElementById('windows-container');
+export const windowsContainerE = document.getElementById('windows-container');
 
 let windowOrderList = [];
 
@@ -17,44 +16,37 @@ const screenResizeObserver = new ResizeObserver((entries) => {
 screenResizeObserver.observe(document.body); // TODO: set to viewport
 
 export function spawnOrFocusWindow(name) {
-    let windowElement = document.getElementById(generateHash(name).toString());
+    let windowE = document.getElementById(generateHash(name).toString());
     
-    if (windowElement) {
-        setActiveWindow(windowElement);
-        playAnimation(windowElement, "alert-animation");
-        // playAlertAnimation(windowElement);
+    if (windowE) {
+        setActiveWindow(windowE);
+        playAnimation(windowE, "alert-animation");
     }
     else {
-        windowElement = spawnWindow(name);
-        playAnimation(windowElement, "open-animation");
+        windowE = spawnWindow(name);
+        playAnimation(windowE, "open-animation");
     }
 }
 
 export function spawnWindow(name) {
-    let windowElement = document.createElement('div');
     
-    const windowData = windowListData.windows[name];
-    if (!windowData || !windowData.content) return;
+    let windowE = document.createElement('div');
+    
+    windowE.className = 'window';
+    windowE.id = generateHash(name).toString();
 
-    const windowContentPath = windowData.content;
-    
-    console.log(windowData)
-    
-    windowElement.className = 'window';
-    windowElement.id = generateHash(name).toString();
-
-    windowsContainer.appendChild(windowElement);
+    windowsContainerE.appendChild(windowE);
     
     // Load base window div
-    $(windowElement).load("resources/html/core/window-base.html", function () {
-        var windowContent = windowElement.querySelector(".window-content");
+    $(windowE).load("resources/html/core/window-base.html", function () {
+        var windowContent = windowE.querySelector(".window-content");
 
         // Load inner content into the base div
-        $(windowContent).load(windowContentPath,
+        $(windowContent).load(getWindowContentDir(name),
             function () { // On Content Finished Loading
 
                 // Set window Title
-                windowElement.querySelector(".window-title").textContent =
+                windowE.querySelector(".window-title").textContent =
                     windowContent.querySelector('meta[data-name="window-title"]')?.content;
 
                 // Set content box style
@@ -68,97 +60,96 @@ export function spawnWindow(name) {
                 if (defaultStateStr) {
                     let defaultState = defaultStateStr.split(" ");
 
-                    windowElement.style.left = defaultState[0] + 'cqw';
-                    windowElement.style.top = defaultState[1] + 'cqh';
-                    windowElement.style.width = "" + (Number(defaultState[2]) - Number(defaultState[0])) + 'cqw';
-                    windowElement.style.height = "" + (Number(defaultState[3]) - Number(defaultState[1])) + 'cqh';
+                    windowE.style.left = defaultState[0] + 'cqw';
+                    windowE.style.top = defaultState[1] + 'cqh';
+                    windowE.style.width = "" + (Number(defaultState[2]) - Number(defaultState[0])) + 'cqw';
+                    windowE.style.height = "" + (Number(defaultState[3]) - Number(defaultState[1])) + 'cqh';
                 }
 
-                windowElement.classList.add("draggable");
+                windowE.classList.add("draggable");
 
-                if (windowElement === windowsContainer.firstElementChild) {
-                    putOnTop(windowElement, 0);
+                if (windowE === windowsContainerE.firstElementChild) {
+                    putOnTop(windowE, 0);
                 }
 
                 const handlers = {
                     '.minimize': (button) =>
-                        minimizeWindow(windowElement),
+                        minimizeWindow(windowE),
                     '.maximise': (button) =>
-                        toggleMaximized(button, windowElement),
+                        toggleMaximized(button, windowE),
                     '.close'   : (button) =>
-                        closeWindow(windowElement),
+                        closeWindow(windowE),
                 };
 
                 for (const [selector, handler] of Object.entries(handlers)) {
-                    const button = windowElement.querySelector(selector);
+                    const button = windowE.querySelector(selector);
                     if (button)
                         button.addEventListener('pointerdown',()=>handler(button));
                     else
-                        console.warn(`button ${selector} is null while loading window: ${windowElement}`);
+                        console.warn(`button ${selector} is null while loading window: ${windowE}`);
                 }
 
-                windowsContainer.dispatchEvent(
+                windowsContainerE.dispatchEvent(
                     new CustomEvent("window-spawned", {
-                        detail: windowElement
+                        detail: windowE
                     })
                 );
-                initDragElement(windowElement);
-                initResizeElement(windowElement);
+                initDragElement(windowE);
+                initResizeElement(windowE);
 
-                setActiveWindow(windowElement);
+                setActiveWindow(windowE);
             }
         );
     });
 
-    return windowElement;
+    return windowE;
 }
 
-function closeWindow(windowElement) {
-    windowOrderList.splice(windowOrderList.indexOf(windowElement.id.toString()), 1);
+function closeWindow(windowE) {
+    windowOrderList.splice(windowOrderList.indexOf(windowE.id.toString()), 1);
     
 
     setTimeout(() => {
-        windowElement.remove();
+        windowE.remove();
     }, 500);
-    playAnimation(windowElement, "close-animation");
+    playAnimation(windowE, "close-animation");
 }
 
 let storedScrollTop = 0;
-function toggleMaximized(button, windowElement) {
-    const isMaximized = windowElement.classList.toggle('window-maximized');
+function toggleMaximized(button, windowE) {
+    const isMaximized = windowE.classList.toggle('window-maximized');
     button.textContent = isMaximized ? '󰖲' : '󰖯';
 
     if (IsPortrait()) {
         if (isMaximized) // store the scroll state before maximizing.
-            storedScrollTop = windowsContainer.scrollTop;
+            storedScrollTop = windowsContainerE.scrollTop;
 
-        windowsContainer.classList.toggle('scroll', !isMaximized);
-        windowsContainer.scrollTop = 0;
-        putOnTop(isMaximized ? windowElement : windowsContainer.firstElementChild, 200,
+        windowsContainerE.classList.toggle('scroll', !isMaximized);
+        windowsContainerE.scrollTop = 0;
+        putOnTop(isMaximized ? windowE : windowsContainerE.firstElementChild, 200,
             ()=> {
                 // set the scroll state every frame of un-maximizing.
                 if (!isMaximized)
-                    windowsContainer.scrollTop = storedScrollTop;
+                    windowsContainerE.scrollTop = storedScrollTop;
             });
     }
     else {
-        windowElement.classList.add('animating');
-        windowElement.addEventListener('transitionend', () => {
-            windowElement.classList.remove('animating');
+        windowE.classList.add('animating');
+        windowE.addEventListener('transitionend', () => {
+            windowE.classList.remove('animating');
         }, {once: true});
     }
 }
 
-function minimizeWindow(windowElement) {
+function minimizeWindow(windowE) {
     console.warn("minimize window not implemented");
 }
-
 
 // Source - https://stackoverflow.com/a/77288314
 // Posted by CodeNStuff
 // Retrieved 2026-10-12, License - CC BY-SA 4.0
 function putOnTop(win, animTime, onTick) {
-    const items = [...windowsContainer.children];
+    const items = [...windowsContainerE.children];
     const topIdx = items.indexOf(win);
     if (topIdx < 0) return;
 
@@ -205,9 +196,9 @@ function setActiveWindow(window) {
     windowOrderList.push(window.id.toString());
 
     for (let i = 0; i < windowOrderList.length; i++) {
-        let iWindowElement = document.getElementById(windowOrderList.at(i));
-        if(iWindowElement)
-            iWindowElement.style.zIndex = "" + i;
+        let iwindowE = document.getElementById(windowOrderList.at(i));
+        if(iwindowE)
+            iwindowE.style.zIndex = "" + i;
         else return;
     }
 
@@ -310,8 +301,8 @@ function getTitlebarTitle(element) {
     return null;
 }
 
-function initResizeElement(windowElement) {
-    if (!windowElement) return;
+function initResizeElement(windowE) {
+    if (!windowE) return;
 
     var element = null;
     var startX, startY, startWidth, startHeight, startLeft, startTop;
@@ -321,49 +312,49 @@ function initResizeElement(windowElement) {
     right.className = "resizer-right";
     right.classList.add("draggable");
 
-    windowElement.appendChild(right);
+    windowE.appendChild(right);
     right.addEventListener("pointerdown", initDrag, false);
-    right.parentWindow = windowElement;
+    right.parentWindow = windowE;
 
     var bottom = document.createElement("div");
     bottom.className = "resizer-bottom";
     bottom.classList.add("draggable");
 
-    windowElement.appendChild(bottom);
+    windowE.appendChild(bottom);
     bottom.addEventListener("pointerdown", initDrag, false);
-    bottom.parentWindow = windowElement;
+    bottom.parentWindow = windowE;
     
     var left = document.createElement("div");
     left.className = "resizer-left";
     left.classList.add("draggable");
 
-    windowElement.appendChild(left);
+    windowE.appendChild(left);
     left.addEventListener("pointerdown", initDragInverse, false);
-    left.parentWindow = windowElement;
+    left.parentWindow = windowE;
 
     var top = document.createElement("div");
     top.className = "resizer-top";
     top.classList.add("draggable");
 
-    windowElement.appendChild(top);
+    windowE.appendChild(top);
     top.addEventListener("pointerdown", initDragInverse, false);
-    top.parentWindow = windowElement;
+    top.parentWindow = windowE;
 
     var bottomRight = document.createElement("div");
     bottomRight.className = "resizer-bottomRight";
-    windowElement.appendChild(bottomRight);
+    windowE.appendChild(bottomRight);
     bottomRight.classList.add("draggable");
 
     bottomRight.addEventListener("pointerdown", initDrag, false);
-    bottomRight.parentWindow = windowElement;
+    bottomRight.parentWindow = windowE;
 
     var topLeft = document.createElement("div");
     topLeft.className = "resizer-topLeft";
-    windowElement.appendChild(topLeft);
+    windowE.appendChild(topLeft);
     topLeft.classList.add("draggable");
 
     topLeft.addEventListener("pointerdown", initDragInverse, false);
-    topLeft.parentWindow = windowElement;
+    topLeft.parentWindow = windowE;
 
     function initDrag(e) {
         element = this.parentWindow;

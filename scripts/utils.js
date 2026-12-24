@@ -10,3 +10,7 @@ export const generateHash = (string) => {
     }
     return hash;
 };
+
+export function openInNewTab(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+}
