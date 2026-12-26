@@ -1,7 +1,7 @@
-import { IsPortrait, openInNewTab } from './utils.js'
+import { IsPortrait } from './utils.js'
 import { spawnOrFocusWindow } from './window/window.js'
 
-const desktopIconData = JSON.parse(await (await fetch('resources/json/window-list.json')).text());
+const desktopIconData = JSON.parse(await (await fetch('resources/json/desktop-list.json')).text());
 
 let windowContentDirectoryDictionary = {};
 

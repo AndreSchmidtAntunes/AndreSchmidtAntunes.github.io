@@ -1,3 +1,6 @@
+import { setDesktopState } from "./window/window-data-manager.js";
+import {windowsContainerE} from "./window/window.js";
+
 let pc_is_on = true; // The state when the page loads
 
 const desk_image_divs = document.querySelectorAll(".div-site-backgrounds-parent > img");
@@ -35,4 +38,10 @@ function togglePcOn() {
     desk_image_divs.forEach(element => {
         element.classList.add(pc_is_on ? 'desk-is-running-on-animation' : 'desk-is-running-off-animation');
     });
+    
+    if (pc_is_on) {
+        setTimeout(() => {
+            setDesktopState({ }, false);
+        }, 1000);
+    }
 }

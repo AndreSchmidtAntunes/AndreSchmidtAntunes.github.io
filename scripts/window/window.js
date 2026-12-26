@@ -15,27 +15,42 @@ const screenResizeObserver = new ResizeObserver((entries) => {
 });
 screenResizeObserver.observe(document.body); // TODO: set to viewport
 
-export function spawnOrFocusWindow(name) {
+export function spawnOrFocusWindow(name, savedState, animate = true) {
     let windowE = document.getElementById(generateHash(name).toString());
     
     if (windowE) {
         setActiveWindow(windowE);
-        playAnimation(windowE, "alert-animation");
+        if (animate) playAnimation(windowE, "alert-animation");
     }
     else {
-        windowE = spawnWindow(name);
-        playAnimation(windowE, "open-animation");
+        windowE = spawnWindow(name, savedState);
+        if (animate) playAnimation(windowE, "open-animation");
+    }
+    return windowE;
+}
+
+export function clearAllWindows() {
+    for (const windowId of windowOrderList) {
+        document.getElementById(windowId).remove();
     }
 }
 
-export function spawnWindow(name) {
+function spawnWindow(name, savedState) {
     
     let windowE = document.createElement('div');
     
     windowE.className = 'window';
     windowE.id = generateHash(name).toString();
+    windowE.dataset.name = name;
 
     windowsContainerE.appendChild(windowE);
+
+    if (savedState) {
+        const { top, left, width, height, zIndex, isMaximised } = savedState;
+        Object.assign(windowE.style, { top, left, width, height, zIndex });
+        windowE.classList.toggle('window-maximized', isMaximised);
+        windowOrderList.push(windowE.id);
+    }
     
     // Load base window div
     $(windowE).load("resources/html/core/window-base.html", function () {
@@ -47,17 +62,17 @@ export function spawnWindow(name) {
 
                 // Set window Title
                 windowE.querySelector(".window-title").textContent =
-                    windowContent.querySelector('meta[data-name="window-title"]')?.content;
+                    windowContent.querySelector("meta[data-name='window-title']")?.content;
 
                 // Set content box style
                 windowContent.style.cssText =
-                    windowContent.querySelector('meta[data-name="window-content-style"]')?.content;
+                    windowContent.querySelector("meta[data-name='window-content-style']")?.content;
 
                 // Set default position ([top left X] [top left Y] [bottom right X] [bottom right Y])
                 let defaultStateStr =
-                    windowContent.querySelector('meta[data-name="window-default-state"]')?.content;
+                    windowContent.querySelector("meta[data-name='window-default-state']")?.content;
 
-                if (defaultStateStr) {
+                if (defaultStateStr && !savedState) {
                     let defaultState = defaultStateStr.split(" ");
 
                     windowE.style.left = defaultState[0] + 'cqw';
@@ -89,15 +104,35 @@ export function spawnWindow(name) {
                         console.warn(`button ${selector} is null while loading window: ${windowE}`);
                 }
 
-                windowsContainerE.dispatchEvent(
-                    new CustomEvent("window-spawned", {
-                        detail: windowE
-                    })
-                );
+                const maxButton = windowE.querySelector('.maximise');
+                if (savedState?.isMaximised && maxButton) maxButton.textContent = '󰖲';
+                
                 initDragElement(windowE);
                 initResizeElement(windowE);
 
                 setActiveWindow(windowE);
+
+                windowsContainerE.dispatchEvent(
+                    new CustomEvent('window-spawned', {
+                        detail: windowE
+                    })
+                );
+                
+                // Retrieve stored scrollTop value after window-spawned callback
+                
+                windowContent.scrollTop = savedState?.scrollTop ?? 0;
+                windowE.dataset.loaded = 'true';
+                
+                let scrollTimer;
+                windowContent.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimer);
+                    scrollTimer = setTimeout(() => {
+                        if (windowE.dataset.closing) return;
+                        windowsContainerE.dispatchEvent(
+                            new CustomEvent('window-state-changed', { detail: windowE })
+                        );
+                    }, 200);
+                });
             }
         );
     });
@@ -107,12 +142,16 @@ export function spawnWindow(name) {
 
 function closeWindow(windowE) {
     windowOrderList.splice(windowOrderList.indexOf(windowE.id.toString()), 1);
-    
 
     setTimeout(() => {
-        windowE.remove();
+        windowsContainerE.dispatchEvent(
+            new CustomEvent('window-removed', {
+                detail: windowE
+            })
+        );
+        windowE?.remove();
     }, 500);
-    playAnimation(windowE, "close-animation");
+    playAnimation(windowE, 'close-animation');
 }
 
 let storedScrollTop = 0;
@@ -137,12 +176,17 @@ function toggleMaximized(button, windowE) {
         windowE.classList.add('animating');
         windowE.addEventListener('transitionend', () => {
             windowE.classList.remove('animating');
+            windowsContainerE.dispatchEvent(
+                new CustomEvent('window-state-changed', {
+                    detail: windowE
+                })
+            );
         }, {once: true});
     }
 }
 
 function minimizeWindow(windowE) {
-    console.warn("minimize window not implemented");
+    console.warn('minimize window not implemented');
 }
 
 // Source - https://stackoverflow.com/a/77288314
@@ -187,23 +231,29 @@ function setActiveWindow(window) {
         return;
 
     document.getElementById(windowOrderList.at(-1))
-        ?.classList.remove("active-window");
+        ?.classList.remove('active-window');
 
     if (windowIndex > -1) {
         windowOrderList.splice(windowIndex, 1);
     }
 
     windowOrderList.push(window.id.toString());
-
+    
+    document.getElementById(windowOrderList.at(-1))
+        ?.classList.add('active-window');
+    
     for (let i = 0; i < windowOrderList.length; i++) {
         let iwindowE = document.getElementById(windowOrderList.at(i));
-        if(iwindowE)
-            iwindowE.style.zIndex = "" + i;
-        else return;
+        if(!iwindowE) return;
+        
+        iwindowE.style.zIndex = "" + i;
+        
+        windowsContainerE.dispatchEvent(
+            new CustomEvent('window-state-changed', {
+                detail: iwindowE
+            })
+        );
     }
-
-    document.getElementById(windowOrderList.at(-1))
-        ?.classList.add("active-window");
 }
 
 // TODO: Desktop icons
@@ -218,7 +268,7 @@ function initDragElement(window) {
 
     var titlebar = getTitlebarTitle(window);
 
-    window.addEventListener("pointerdown", ()=> {
+    window.addEventListener('pointerdown', ()=> {
         setActiveWindow(window);
     });
 
@@ -278,22 +328,30 @@ function initDragElement(window) {
         cqhTop = cqhTop.clamp(0, 100 - cqhElementHeight);
         cqwLeft = cqwLeft.clamp(0, 100 - cqwElementWidth);
 
-        element.style.top = cqhTop + "cqh";
-        element.style.left = cqwLeft + "cqw";
+        element.style.top = cqhTop + 'cqh';
+        element.style.left = cqwLeft + 'cqw';
     }
 
     function closeDragElement() {
-        /* stop moving when mouse button is released:*/
+        /* stop moving when mouse button is released: */
         document.onpointerup = null;
         document.ontouchend = null;
 
         document.onpointermove = null;
         document.ontouchmove = null;
+
+        if (element && element.classList.contains('window')) {
+            windowsContainerE.dispatchEvent(
+                new CustomEvent('window-state-changed', {
+                    detail: element
+                })
+            );
+        }
     }
 }
 
 function getTitlebarTitle(element) {
-    var headerItems = element.getElementsByClassName("window-title");
+    var headerItems = element.getElementsByClassName('window-title');
 
     if (headerItems.length === 1) {
         return headerItems[0];
@@ -308,44 +366,44 @@ function initResizeElement(windowE) {
     var startX, startY, startWidth, startHeight, startLeft, startTop;
     var cqwStartWidth, cqhStartHeight, cqwStartLeft, cqhStartTop;
 
-    var right = document.createElement("div");
-    right.className = "resizer-right";
-    right.classList.add("draggable");
+    var right = document.createElement('div');
+    right.className = 'resizer-right';
+    right.classList.add('draggable');
 
     windowE.appendChild(right);
-    right.addEventListener("pointerdown", initDrag, false);
+    right.addEventListener('pointerdown', initDrag, false);
     right.parentWindow = windowE;
 
-    var bottom = document.createElement("div");
-    bottom.className = "resizer-bottom";
-    bottom.classList.add("draggable");
+    var bottom = document.createElement('div');
+    bottom.className = 'resizer-bottom';
+    bottom.classList.add('draggable');
 
     windowE.appendChild(bottom);
-    bottom.addEventListener("pointerdown", initDrag, false);
+    bottom.addEventListener('pointerdown', initDrag, false);
     bottom.parentWindow = windowE;
     
-    var left = document.createElement("div");
-    left.className = "resizer-left";
-    left.classList.add("draggable");
+    var left = document.createElement('div');
+    left.className = 'resizer-left';
+    left.classList.add('draggable');
 
     windowE.appendChild(left);
-    left.addEventListener("pointerdown", initDragInverse, false);
+    left.addEventListener('pointerdown', initDragInverse, false);
     left.parentWindow = windowE;
 
-    var top = document.createElement("div");
-    top.className = "resizer-top";
-    top.classList.add("draggable");
+    var top = document.createElement('div');
+    top.className = 'resizer-top';
+    top.classList.add('draggable');
 
     windowE.appendChild(top);
-    top.addEventListener("pointerdown", initDragInverse, false);
+    top.addEventListener('pointerdown', initDragInverse, false);
     top.parentWindow = windowE;
 
-    var bottomRight = document.createElement("div");
-    bottomRight.className = "resizer-bottomRight";
+    var bottomRight = document.createElement('div');
+    bottomRight.className = 'resizer-bottomRight';
     windowE.appendChild(bottomRight);
-    bottomRight.classList.add("draggable");
+    bottomRight.classList.add('draggable');
 
-    bottomRight.addEventListener("pointerdown", initDrag, false);
+    bottomRight.addEventListener('pointerdown', initDrag, false);
     bottomRight.parentWindow = windowE;
 
     var topLeft = document.createElement("div");
@@ -408,6 +466,14 @@ function initResizeElement(windowE) {
     function stopDrag() {
         document.documentElement.removeEventListener("pointermove", doDrag, false);
         document.documentElement.removeEventListener("pointerup", stopDrag, false);
+
+        if (element && element.classList.contains('window')) {
+            windowsContainerE.dispatchEvent(
+                new CustomEvent('window-state-changed', {
+                    detail: element
+                })
+            );
+        }
     }
 
     function initDragInverse(e) {
@@ -484,6 +550,14 @@ function initResizeElement(windowE) {
     function stopDragInverse() {
         document.documentElement.removeEventListener("pointermove", doDragInverse, false);
         document.documentElement.removeEventListener("pointerup", stopDragInverse, false);
+
+        if (element && element.classList.contains('window')) {
+            windowsContainerE.dispatchEvent(
+                new CustomEvent('window-state-changed', {
+                    detail: element
+                })
+            );
+        }
     }
 }
 

@@ -1,26 +1,29 @@
-import { initCodeHighlighting } from "./code/code-highlighting.js";
+import { initCodeHighlighting } from './code/code-highlighting.js';
 
 export function initContent(windowsContainer) {
     initCodeHighlighting(windowsContainer);
     
-    windowsContainer.addEventListener("window-spawned",
-        (event) => initScrollUpdater(event.detail));
+    windowsContainer.addEventListener('window-spawned',
+        (event) => {
+            initScrollUpdater(event.detail);
+            initLinks(event.detail.querySelector(".window-content"));
+        });
 }
 
 function updateScrollState(windowContent) {
-    windowContent.classList.toggle("at-top", windowContent.scrollTop === 0);
+    windowContent.classList.toggle('at-top', windowContent.scrollTop === 0);
 }
 
-function initScrollUpdater(windowElement) {
-    const windowContent = windowElement.querySelector(".window-content");
+function initScrollUpdater(windowE) {
+    const windowContent = windowE.querySelector(".window-content");
     if (!windowContent) return;
 
-    let togglePreviewVideoButton = windowElement.querySelector('.toggle-video-button');
+    let togglePreviewVideoButton = windowE.querySelector('.toggle-video-button');
     if (togglePreviewVideoButton)
         togglePreviewVideoButton.onpointerdown = () => ToggleVideo(togglePreviewVideoButton);
     
     windowContent.addEventListener(
-        "scroll",
+        'scroll',
         () => updateScrollState(windowContent),
         {passive: true}
     );
@@ -29,7 +32,6 @@ function initScrollUpdater(windowElement) {
 }
 
 // Video preview controls
-
 
 const controllers = new WeakMap();   // page -> AbortController for its open-state listeners
 function setVideoState(page, maximize) {
@@ -65,4 +67,14 @@ function setVideoState(page, maximize) {
 function ToggleVideo(btn) {
     const page = btn.closest('.window-content');
     setVideoState(page, !page.classList.contains('preview-maximized'));
+}
+
+function initLinks(windowContentE) {
+    const links = windowContentE.querySelectorAll('a.newtab');
+    for (const link of links) {
+        if (!link.target && !link.rel) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+    }
 }

@@ -16,7 +16,7 @@
     white-space: normal;
 }
 
-.window-content :is(h1, h2, h3, h4, h5, h6, ul, li, span, p, b, li, ul, ol, dl, dt, dd, pre, code) {
+.window-content :is(h1, h2, h3, h4, h5, h6, ul, li, span, p, b, a, li, ul, ol, dl, dt, dd, pre, code) {
     user-select: text;
     
     &::selection {
@@ -161,3 +161,8 @@
 
 .window-content::-webkit-scrollbar-button:vertical:decrement:start { background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'10\' viewBox=\'0 0 10 10\'%3E%3Cpath d=\'M1 7 L5 3 L9 7 Z\' fill=\'%23bfc3d9\'/%3E%3C/svg%3E'); }
 .window-content::-webkit-scrollbar-button:vertical:increment:end { background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'10\' viewBox=\'0 0 10 10\'%3E%3Cpath d=\'M1 3 L9 3 L5 7 Z\' fill=\'%23bfc3d9\'/%3E%3C/svg%3E'); }
+
+.window-content a {
+    display: inline-block;
+    width: fit-content;
+}
