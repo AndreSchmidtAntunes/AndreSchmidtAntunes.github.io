@@ -29,8 +29,7 @@ export function spawnOrFocusWindow(name, savedState, animate = true) {
     
     if (windowE) {
         windowActions.cancelCloseWindow(windowE);
-        windowActions.setActiveWindow(windowE);
-        if (animate) windowActions.playAnimation(windowE, "alert-animation");
+        windowActions.focusWindow(windowE, animate);
     }
     else {
         windowE = spawnWindow(name, savedState);

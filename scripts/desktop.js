@@ -153,8 +153,7 @@ export function initDesktopIcons() {
         iconImgContainerE.appendChild(iconImgE);
         iconImgE.src = resourceUrl(iconSrc).href;
         iconImgE.alt = "Desktop " + name + " icon";
-
-
+        
         let iconNameE = document.createElement("p");
         newIconE.appendChild(iconNameE);
         iconNameE.innerHTML = iconDesktopName;
