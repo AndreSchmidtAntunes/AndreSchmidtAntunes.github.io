@@ -111,7 +111,7 @@
     height: auto;
     max-width: 90%;
     display: inline-block;
-    max-height: var(--frame-h, 8em);
+    --site-media-max-height: var(--frame-h, 8em);
 }
 
 .desktop .window-content .inline-frame:has(img, video) {
@@ -124,13 +124,24 @@
     min-width: 0;
     width: auto;
     height: auto;
-    max-height: var(--frame-h, 8em);
 }
 
 .desktop .window-content .inline-frame.small     { --frame-h: 5em; }
 .desktop .window-content .inline-frame.medium    { --frame-h: 8em; }
 .desktop .window-content .inline-frame.large     { --frame-h: 14em; }
-.desktop .window-content .inline-frame.max-width { --frame-h: none; }
+.desktop .window-content .inline-frame.max-width { --site-media-max-height: 65cqh; }
+
+.window-content :is(img, video) {
+    zoom: var(--site-zoom, 1);
+    max-width: calc(90cqw / var(--site-zoom, 1)) !important;
+    max-height: calc(var(--site-media-max-height, 65cqh) / var(--site-zoom, 1)) !important;
+}
+
+.window-content .preview-video-container > :is(img, video) {
+    zoom: 1;
+    max-width: none !important;
+    max-height: none !important;
+}
 
 .window-content::-webkit-scrollbar { width: 1cqh; }
 .window-content::-webkit-scrollbar-track { background: transparent; }

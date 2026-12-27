@@ -88,7 +88,8 @@ button:focus-visible {
 				container-type: size;
 				background-color: rgb(72, 255, 0);
 				
-				--font-mult: 2.65cqh;
+				--site-zoom: 1;
+				--font-mult: calc(2.65cqh * var(--site-zoom));
 				--font-base: 0px;
 				font-size: var(--font-mult);
 				
@@ -223,6 +224,7 @@ button:focus-visible {
 		.desktop-icon-img {
 			min-height: 0;
 			flex: 0 1 auto;
+			zoom: var(--site-zoom, 1);
 			
 			aspect-ratio: 1;
 			height:45%;
@@ -236,8 +238,8 @@ button:focus-visible {
 			flex: 0 0 auto;
 			text-align: center;
 			font-family: dogicapixel, monospace;
-			font-size: 1.35cqh;
-			line-height: 2cqh;
+			font-size: calc(1.35cqh * var(--site-zoom, 1));
+			line-height: calc(2cqh * var(--site-zoom, 1));
 			
 			padding-top:0.5cqh;
 			
@@ -246,7 +248,7 @@ button:focus-visible {
 			text-overflow: ellipsis;
 			
 			/* --- outline --- */
-			--outline-thickness: .18cqh;
+			--outline-thickness: calc(.18cqh * var(--site-zoom, 1));
 			--outline-negative-thickness: calc(0px - var(--outline-thickness));
 			text-shadow: 0 var(--outline-thickness) 0 var(--outline-color), 0 var(--outline-negative-thickness) 0 var(--outline-color), var(--outline-thickness) 0 0 var(--outline-color), var(--outline-negative-thickness) 0 0 var(--outline-color);
 		}
