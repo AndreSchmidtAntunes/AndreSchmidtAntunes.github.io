@@ -169,6 +169,15 @@ pre:has(>#windows-container) {
     }
 }
 
+.window-minimized {
+    position: absolute !important;
+    scale: 0 !important;
+    opacity: 0.3 !important;
+    
+    left: var(--window-taskbar-pos-x, 0px) !important;
+    top: var(--window-taskbar-pos-y, 0px) !important;
+}
+
 .draggable {
     touch-action: none;
 }

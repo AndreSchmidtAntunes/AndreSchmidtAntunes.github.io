@@ -1,6 +1,5 @@
-import { spawnOrFocusWindow, clearAllWindows } from './window.js'
-
 let windowData = {};
+let windowOperations;
 
 const defaultStateStr = "{\"1619315672\":{\"name\":\"about-me\",\"top\":\"10cqh\",\"left\":\"22cqw\",\"width\":\"61cqw\",\"height\":\"76cqh\",\"zIndex\":\"\",\"isMaximised\":false,\"scrollTop\":0}}";
 const defaultState = JSON.parse(defaultStateStr);
@@ -22,7 +21,6 @@ function onWindowStateChanged(windowE) {
     
     windowData[windowE.id] = { name, top, left, width, height, zIndex, isMaximised, scrollTop };
     localStorage.setItem("desktop-state", JSON.stringify(windowData));
-    console.log(JSON.stringify(windowData));
 }
 
 function onWindowRemoved(windowE) {
@@ -45,17 +43,19 @@ function getStoredState() {
 
 export function setDesktopState(state, animate = true) {
     if (!state) throw new Error('Desktop state is missing');
+    if (!windowOperations) throw new Error('Window data manager is not initialized');
 
-    clearAllWindows();
+    windowOperations.clearAllWindows();
     
     windowData = state ?? windowData;
 
     Object.values(windowData)
         .sort((a, b) => a.zIndex - b.zIndex)
-        .forEach(state => spawnOrFocusWindow(state.name, state, animate));
+        .forEach(state => windowOperations.spawnOrFocusWindow(state.name, state, animate));
 }
 
-export function initWindowDataManager(windowsContainer) {
+export function setupWindowDataManager(windowsContainer, operations) {
+    windowOperations = operations;
     windowsContainer.addEventListener('window-state-changed', (event) => onWindowStateChanged(event.detail));
     windowsContainer.addEventListener('window-spawned', (event) => onWindowStateChanged(event.detail));
     windowsContainer.addEventListener('window-removed', (event) => onWindowRemoved(event.detail));

@@ -1,17 +1,40 @@
 import { IsPortrait } from './utils.js'
-import { spawnOrFocusWindow } from './window/window.js'
+import { initWindowManager, spawnOrFocusWindow } from './window/window-manager.js'
 
-const desktopIconData = JSON.parse(await (await fetch('resources/json/desktop-list.json')).text());
+import { desktopIconData } from './desktop/desktop-data.js'
+import { resourceUrl } from './resources-url.js'
 
-let windowContentDirectoryDictionary = {};
-
-export function getWindowContentDir(name) {
-    return Object.hasOwn(windowContentDirectoryDictionary, name) ? windowContentDirectoryDictionary[name] : "";
-}
-
-export function initDesktopFeatures() {
+export async function initDesktopFeatures() {
     initDesktopIcons();
     initDesktopClock();
+
+    await Promise.all([
+        initWindowManager(),
+        ...Array.from(document.querySelectorAll('#wallpaper, #desktop-icons-container img, img[data-startup-src]'), waitForImage)
+    ]);
+}
+
+function waitForImage(image) {
+    if (image.complete) return decodeImage(image);
+
+    return new Promise(resolve => {
+        let finished = false;
+        const finishLoading = () => {
+            if (finished) return;
+            finished = true;
+            decodeImage(image).then(resolve);
+        };
+
+        image.addEventListener('load', finishLoading, { once: true });
+        image.addEventListener('error', finishLoading, { once: true });
+        if (image.complete) finishLoading();
+    });
+}
+
+function decodeImage(image) {
+    return typeof image.decode === 'function'
+        ? image.decode().catch(() => {})
+        : Promise.resolve();
 }
 
 const mql = window.matchMedia("(orientation: portrait)");
@@ -106,8 +129,6 @@ export function initDesktopIcons() {
 
         let name = windowData[0];
         
-        let contentDir = windowData[1]["content"];
-        
         let iconSrc = windowData[1]["desktop-icon"];
         let iconDesktopName = windowData[1]["desktop-name"];
         let iconPosition = windowData[1]["desktop-position"];
@@ -130,15 +151,13 @@ export function initDesktopIcons() {
 
         let iconImgE = document.createElement("img");
         iconImgContainerE.appendChild(iconImgE);
-        iconImgE.src = iconSrc;
+        iconImgE.src = resourceUrl(iconSrc).href;
         iconImgE.alt = "Desktop " + name + " icon";
 
 
         let iconNameE = document.createElement("p");
         newIconE.appendChild(iconNameE);
         iconNameE.innerHTML = iconDesktopName;
-
-        windowContentDirectoryDictionary[name] = contentDir;
 
         newIconE.addEventListener('click', () => spawnOrFocusWindow(name));
     }
@@ -173,7 +192,7 @@ export function initDesktopIcons() {
         
         let iconImgE = document.createElement("img");
         iconImgContainerE.appendChild(iconImgE);
-        iconImgE.src = iconSrc;
+        iconImgE.src = resourceUrl(iconSrc).href;
         iconImgE.alt = "Desktop " + name + " icon";
 
 

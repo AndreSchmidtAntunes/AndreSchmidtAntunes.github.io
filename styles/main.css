@@ -35,6 +35,26 @@ body {
 	background-color: #000000;
 }
 
+#startup-screen {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483647;
+	background-color: #000;
+	opacity: 1;
+	transition: opacity 800ms ease;
+}
+
+#startup-screen.is-fading {
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#startup-screen {
+		transition-duration: 1ms;
+	}
+}
+
 .auto-scroll {
 	overflow-y: auto !important;
 	> * {
@@ -146,14 +166,14 @@ button:focus-visible {
 	z-index: 0;
 	
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
+	align-items: stretch;
 	
 	background-color: rgb(20 20 41);
 	
 	> * {
 		height: 100%;
 		max-height: inherit !important;
-		padding-bottom: 1.2cqw !important;
 		display: block;
 	}
 	
@@ -167,9 +187,62 @@ button:focus-visible {
 		background-color: rgb(167 154 200 / 0.34);
 		mix-blend-mode: plus-lighter;
 	}
-	
+
+	> #taskbar-windows {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		align-items: stretch;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+
+	.taskbar-window {
+		flex: 0 0 15cqw;
+		min-width: 0;
+		max-width: 15cqw;
+		display: flex;
+		align-items: center;
+		gap: 0.75cqw;
+		padding: 0 1cqw;
+		border-right: 0.25cqh solid rgb(167 154 200 / 0.34);
+		cursor: pointer;
+		font: inherit;
+		text-align: left;
+		white-space: nowrap;
+		
+		font-family: dogicapixel, monospace;
+		font-size: calc(2cqh * var(--site-zoom, 1));
+		line-height: calc(2.75cqh * var(--site-zoom, 1));
+
+		img {
+			flex: 0 0 auto;
+			width: auto;
+			height: 60%;
+			aspect-ratio: 1;
+			object-fit: contain;
+		}
+
+		.taskbar-window-title {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-size: 0.7em;
+		}
+
+		&[aria-pressed="true"] {
+			background-color: var(--bg);
+			color: var(--lighter-blue-grey);
+		}
+
+		&:focus-visible {
+			outline: 2px solid #fff;
+			outline-offset: -2px;
+		}
+	}
+
 	> #taskbar-clock {
-		align-self: flex-end;
+		flex: 0 0 auto;
 		display: flex;
 		align-items: center;
 		height: 100%;
@@ -340,6 +413,24 @@ button:focus-visible {
 		background-color: transparent;
 		cursor: pointer;
 		opacity: 0;
+	}
+
+	.desk-loading-status {
+		z-index: 1001;
+		position: absolute;
+		left: 50%;
+		top: calc(50% + 45cqh);
+		transform: translate(-50%, -50%);
+		padding: 0.5em 0.75em;
+		border: 1px solid #fff;
+		background-color: #000;
+		color: #fff;
+		font: 1rem monospace;
+		white-space: nowrap;
+	}
+
+	.desk-loading-status[hidden] {
+		display: none;
 	}
 }
 

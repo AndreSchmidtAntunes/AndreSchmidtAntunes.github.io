@@ -1,6 +1,6 @@
 import { initCodeHighlighting } from './code/code-highlighting.js';
 
-export function initContent(windowsContainer) {
+export function setupContent(windowsContainer) {
     initCodeHighlighting(windowsContainer);
     
     windowsContainer.addEventListener('window-spawned',

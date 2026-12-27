@@ -1,13 +1,44 @@
 import { initDesktopFeatures } from './desktop.js'
-import { initDeskLayers } from './desk.js'
-
-import { windowsContainerE } from './window/window.js'
-import { initContent } from './window/content/content.js'
-import {initWindowDataManager} from "./window/window-data-manager.js";
+import { initDeskLayers, loadRemainingDeskLayers } from './desk.js'
 import { initSiteScale } from './site-scale.js';
 
-initSiteScale(document.getElementById('screen'));
-initDeskLayers();
-initDesktopFeatures();
-initContent(windowsContainerE);
-initWindowDataManager(windowsContainerE);
+const screenE = document.getElementById('screen');
+initSiteScale(screenE);
+
+async function initializeDesktop() {
+    try {
+        await initDeskLayers();
+    } catch (error) {
+        console.error('Could not load the initial desk image:', error);
+    }
+
+    document.querySelectorAll('[data-startup-src]').forEach(image => {
+        image.src = image.dataset.startupSrc;
+    });
+
+    try {
+        await initDesktopFeatures();
+    } catch (error) {
+        console.error('Could not fully initialize the desktop:', error);
+    }
+
+    const startupScreenE = document.getElementById('startup-screen');
+    if (startupScreenE) {
+        const removeStartupScreen = () => {
+            document.getElementById('top-div')?.removeAttribute('inert');
+            startupScreenE.remove();
+        };
+        startupScreenE.addEventListener('transitionend', (event) => {
+            if (event.target === startupScreenE && event.propertyName === 'opacity') {
+                removeStartupScreen();
+            }
+        }, { once: true });
+        void startupScreenE.offsetWidth;
+        startupScreenE.classList.add('is-fading');
+        window.setTimeout(removeStartupScreen, 1000);
+    }
+
+    void loadRemainingDeskLayers();
+}
+
+initializeDesktop();

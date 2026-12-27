@@ -88,6 +88,13 @@
     animation: desk-pc-turn-off 2s linear forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .desk-is-running-on-animation,
+    .desk-is-running-off-animation {
+        animation-duration: 1ms;
+    }
+}
+
 .desk-init-on {
     opacity: var(--on-opacity);
     pointer-events: none;

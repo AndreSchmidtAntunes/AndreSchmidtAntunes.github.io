@@ -21,14 +21,15 @@
 </head>
 
 <body>  
-<div id="top-div">
+<div id="startup-screen" aria-hidden="true"></div>
+<div id="top-div" inert>
     <div class="body-container">
         <div id="screen-parent">
             <div id="screen">
                 <div id="desktop">
                     <!-- Container for wallpaper and background props -->
                     <div id="wallpaper-container">
-                        <img id="wallpaper" src="resources/images/OS/Wallpaper/desktop-bg-dithered.webp" alt="">
+                        <img id="wallpaper" data-startup-src="resources/images/OS/Wallpaper/desktop-bg-dithered.webp" alt="">
                     </div>
                 </div>
                 <div class="absolute-fill-parent">
@@ -38,6 +39,7 @@
                 </div>
                 <div id="taskbar"><div id="taskbar-top-border"></div>
                     <!-- Container for the contents of the taskbar -->
+                    <div id="taskbar-windows" role="group" aria-label="Open windows"></div>
                     <div id="taskbar-clock"><p id="taskbar-clock-p" class="text-smaller">00:00</p></div>
                 </div>
 
@@ -46,17 +48,41 @@
             </div> <!-- screen -->
         </div> <!-- screen-parent -->
         
-        <img style="position: absolute; mix-blend-mode: multiply; opacity: 0.55; z-index: 994; pointer-events: none;" src="resources/images/desktop/overlay-effect-vignett.webp" alt="">
-        <img style="position: absolute; mix-blend-mode: overlay; opacity: 0.025; z-index: 993; pointer-events: none;" src="resources/images/desktop/overlay-effect.webp" alt="">
+        <img style="position: absolute; mix-blend-mode: multiply; opacity: 0.55; z-index: 994; pointer-events: none;" data-startup-src="resources/images/desktop/overlay-effect-vignett.webp" alt="">
+        <img style="position: absolute; mix-blend-mode: overlay; opacity: 0.025; z-index: 993; pointer-events: none;" data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
         
         <div class="div-site-backgrounds-parent">
-            <img src="resources/images/Desk/90s-desk-pc-off.webp" alt="" id="img-90s-desk-pc-off">
-            <img src="resources/images/Desk/90s-desk-pc-turning-on-0.webp" alt="" id="img-90s-desk-pc-turning-on-0">
-            <img src="resources/images/Desk/90s-desk-pc-turning-on-1.webp" alt="" id="img-90s-desk-pc-turning-on-1">
-            <img src="resources/images/Desk/90s-desk-pc-turning-on-2.webp" alt="" id="img-90s-desk-pc-turning-on-2">
-            <img src="resources/images/Desk/90s-desk-pc-on.webp" alt="" id="img-90s-desk-pc-on">
-            <button id="desk-pc-on-button" title="Power Button"></button>
+            <img data-src="resources/images/Desk/90s-desk-pc-off.webp" data-initial-pc="off" alt="" id="img-90s-desk-pc-off">
+            <img data-src="resources/images/Desk/90s-desk-pc-turning-on-0.webp" alt="" id="img-90s-desk-pc-turning-on-0">
+            <img data-src="resources/images/Desk/90s-desk-pc-turning-on-1.webp" alt="" id="img-90s-desk-pc-turning-on-1">
+            <img data-src="resources/images/Desk/90s-desk-pc-turning-on-2.webp" alt="" id="img-90s-desk-pc-turning-on-2">
+            <img data-src="resources/images/Desk/90s-desk-pc-on.webp" data-initial-pc="on" alt="" id="img-90s-desk-pc-on">
+            <button id="desk-pc-on-button" title="Power Button" aria-label="Turn computer on or off"></button>
+            <span id="desk-loading-status" class="desk-loading-status" role="status" aria-live="polite" hidden>Loading desk layers…</span>
         </div>
+        <script>
+            (() => {
+                let pcIsOn = true;
+                try {
+                    const storedPcIsOn = localStorage.getItem('pc_is_on');
+                    if (storedPcIsOn === null) localStorage.setItem('pc_is_on', 'true');
+                    else pcIsOn = storedPcIsOn === 'true';
+                } catch {}
+
+                document.documentElement.dataset.pcIsOn = String(pcIsOn);
+                const initialClass = pcIsOn ? 'desk-init-on' : 'desk-init-off';
+                document.querySelectorAll('.div-site-backgrounds-parent > img').forEach(image => {
+                    image.classList.add(initialClass);
+                });
+
+                const initialImage = document.querySelector(`[data-initial-pc="${pcIsOn ? 'on' : 'off'}"]`);
+                if (initialImage) {
+                    initialImage.fetchPriority = 'high';
+                    initialImage.decoding = 'async';
+                    initialImage.src = initialImage.dataset.src;
+                }
+            })();
+        </script>
     </div> <!-- body-container -->
 </div> <!-- top-div -->
 </body>
