@@ -1,41 +1,64 @@
-import hljs from '../../../highlight/es/highlight.min.js';
-
-import csharp from '../../../highlight/es/languages/csharp.min.js';
-import cpp from '../../../highlight/es/languages/cpp.min.js';
-
 import { CopyButtonPlugin } from '../../../highlight/plugins/highlightjs-copy/highlightjs-copy.esm.js';
 import { loadTypes, highlightCustomTypes } from './highlight-custom-types.js';
 import customTypes from './custom-types.json' with { type: 'json' };
 
-hljs.registerLanguage('csharp', csharp);
-hljs.registerLanguage('cpp', cpp);
+const copyButtonPlugin = new CopyButtonPlugin({
+    autohide: true
+});
+let highlighterPromise;
 
-hljs.addPlugin(
-    new CopyButtonPlugin({ 
-        autohide: true 
-    })
-);
-
-if (customTypes) {
-    hljs.addPlugin({
-        'after:highlightElement': ({ el, result }) => {
-            if (result.language) highlightCustomTypes(el, result.language);
-        }
-    });
+if (customTypes)
     await loadTypes(new URL('./custom-types.json', import.meta.url));
-}
 
 export function initCodeHighlighting(windowsContainer) {
     windowsContainer.addEventListener("window-spawned", (event) => highlightAllCodeInWindow(event.detail));
 }
 
-function highlightAllCodeInWindow(windowElement) {
+async function highlightAllCodeInWindow(windowElement) {
     const codes = windowElement.querySelectorAll('pre > code');
-    
+    const needsHighlighting = Array.from(codes).some(element => element.dataset.highlighted !== 'yes');
+    const hljs = needsHighlighting ? await loadHighlighter() : null;
+
     codes.forEach(element => {
-        hljs.highlightElement(element);
+        if (element.dataset.highlighted === 'yes') {
+            const languageClass = Array.from(element.classList)
+                .find(className => className.startsWith('language-'));
+            const language = languageClass?.slice('language-'.length);
+
+            if (language) highlightCustomTypes(element, language);
+            copyButtonPlugin['after:highlightElement']({ el: element, text: element.textContent });
+        } else {
+            hljs.highlightElement(element);
+        }
         addLineNumbers(element);
     });
+}
+
+function loadHighlighter() {
+    if (!highlighterPromise) {
+        highlighterPromise = Promise.all([
+            import('../../../highlight/es/highlight.min.js'),
+            import('../../../highlight/es/languages/csharp.min.js'),
+            import('../../../highlight/es/languages/cpp.min.js')
+        ]).then(([hljsModule, csharpModule, cppModule]) => {
+            const hljs = hljsModule.default;
+            hljs.registerLanguage('csharp', csharpModule.default);
+            hljs.registerLanguage('cpp', cppModule.default);
+            hljs.addPlugin(copyButtonPlugin);
+
+            if (customTypes) {
+                hljs.addPlugin({
+                    'after:highlightElement': ({ el, result }) => {
+                        if (result.language) highlightCustomTypes(el, result.language);
+                    }
+                });
+            }
+
+            return hljs;
+        });
+    }
+
+    return highlighterPromise;
 }
 
 function addLineNumbers(codeEl) {
