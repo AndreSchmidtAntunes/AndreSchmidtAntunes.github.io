@@ -159,7 +159,8 @@ pre:has(>#windows-container) {
         height: calc(4.5cqh + var(--font-base)) !important;
         
         > * {
-            padding-top: calc(.5cqh + var(--font-base)) !important;
+            box-sizing: border-box;
+            padding-top: calc(1.25cqh + var(--font-base)) !important;
         }
     }
     
@@ -364,7 +365,7 @@ pre:has(>#windows-container) {
     }
     
     /* Every window (including the last) can be resized from the bottom */
-    #windows-container > .window:last-child :has(.resizer-bottom, .resizer-top) {
+    #windows-container > .window:last-child > .resizer-bottom {
         pointer-events: auto;
         display: block;
     }

@@ -150,15 +150,18 @@ export function createWindowActions(windowsContainerE) {
     }
     
     function focusWindow(windowE, animate = true) {
-        const isMinimized = windowE.classList.contains('window-minimized');
-        const isActive =  windowE.classList.contains('active-window');
         
+        const isMinimized = windowE.classList.contains('window-minimized');
+
         if (isMinimized) 
             toggleMinimized(windowE, false);
-        if (!isActive) 
-            setActiveWindow(windowE);
-        else if (animate) 
-            playAnimation(windowE, 'alert-animation')
+
+        const isActive =  windowE.classList.contains('active-window');
+
+        if (isActive) {
+            if (animate && !isMinimized) playAnimation(windowE, 'alert-animation')
+        }
+        else setActiveWindow(windowE);
     }
 
     // Source - https://stackoverflow.com/a/77288314

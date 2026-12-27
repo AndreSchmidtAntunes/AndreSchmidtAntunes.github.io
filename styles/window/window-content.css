@@ -6,7 +6,6 @@
     font-family: 'caskaydiaCove', monospace;
     background-color: transparent;
     color: var(--light-blue-grey);
-    container-type: size;
     
     overflow-y: auto !important;
     -ms-overflow-y: auto !important;
@@ -133,7 +132,7 @@
 
 .window-content :is(img, video) {
     zoom: var(--site-zoom, 1);
-    max-width: calc(90cqw / var(--site-zoom, 1)) !important;
+    max-width: calc(100% / var(--site-zoom, 1)) !important;
     max-height: calc(var(--site-media-max-height, 65cqh) / var(--site-zoom, 1)) !important;
 }
 

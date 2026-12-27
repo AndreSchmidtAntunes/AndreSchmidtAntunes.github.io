@@ -91,14 +91,17 @@ pre:has(>code.hljs) {
 
 .hljs {
 	text-align: start;
-	font-size: .75em !important;
 	line-height: 1.5em;
 	scrollbar-width: auto;
 	white-space: pre;
 	tab-size: 4;
 	
-	font-family: 'firaCode', "JetBrains Mono", monospace;
 	font-variant-ligatures: common-ligatures;
+}
+
+.hljs-copy-button, .hljs {
+	font-size: .75em !important;
+	font-family: 'firaCode', "JetBrains Mono", monospace;
 }
 
 .hljs.numbered {
@@ -128,4 +131,16 @@ pre:has(>code.hljs) {
 	opacity: 0.3;
 	
 	user-select: none;
+}
+
+.hljs-copy-button {
+	border-radius: 1cqh !important;
+	color: var(--hljs-theme-color) !important;
+	border: 2px solid #5c6370 !important;
+}
+
+.hljs-copy-button[data-copied="true"] {
+	font-weight: 500;
+	color: #5c6370 !important;
+	padding-inline: 0.5rem !important;
 }
