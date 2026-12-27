@@ -56,4 +56,4 @@
 	&.close     { background-color: var(--red);                 }
 }
 
-.active-window  { box-shadow: #0d062775 1cqh 1cqh; }
+.active-window:not(.window-maximized)  { box-shadow: #0d062775 1cqh 1cqh; }

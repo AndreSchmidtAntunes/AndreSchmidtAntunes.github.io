@@ -128,7 +128,6 @@ pre:has(>#windows-container) {
     position: absolute !important;
     transition: margin 0.1s ease-out;
     margin: 0 !important;
-    /*display: block !important;*/
     border: hidden !important;
     overscroll-behavior: contain !important;
     
@@ -138,8 +137,10 @@ pre:has(>#windows-container) {
     min-width: 100% !important;
     width: 100% !important;
     
-    min-height: 100% !important;
-    height: 100% !important;
+    --maximized-height: calc(100% - var(--taskbar-height));
+    
+    min-height: var(--maximized-height) !important;
+    height: var(--maximized-height) !important;
     
     .window-titlebar, 
     .resizer-left, 
