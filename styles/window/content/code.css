@@ -9,7 +9,6 @@
 .hljs-comment,
 .hljs-quote {
 	color: #5c6370;
-	font-style: italic;
 }
 
 .hljs-doctag,
@@ -81,10 +80,10 @@
 }
 
 pre:has(>code.hljs) {
-	border-radius: 2% 2% 2% 2%;
+	border-radius: 2cqh;
 	box-shadow: 0 1cqh 6cqh 0 rgb(0 0 0 / 0.25);
 	
-	border:2px solid var(--border);
+	border:0.35cqh solid var(--border);
 	max-width: 100%;
 	margin-inline: 5%;
 	overflow: hidden;

@@ -15,7 +15,7 @@
 
       "freeglut-renderer": {
         "content": "resources/desktop/freeglut-renderer/content.html",
-        "desktop-name": "freeglut-renderer.txt",
+        "desktop-name": "cpp-3d-renderer.txt",
         "desktop-icon": "resources/desktop/freeglut-renderer/icon.webp",
         "desktop-position": "2/8"
       },
