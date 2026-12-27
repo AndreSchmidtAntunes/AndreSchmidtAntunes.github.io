@@ -138,7 +138,7 @@
 
 .window-content .preview-video-container > :is(img, video) {
     zoom: 1;
-    max-width: none !important;
+    max-width: 100% !important;
     max-height: none !important;
 }
 

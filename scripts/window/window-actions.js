@@ -155,10 +155,8 @@ export function createWindowActions(windowsContainerE) {
 
         if (isMinimized) 
             toggleMinimized(windowE, false);
-
-        const isActive =  windowE.classList.contains('active-window');
-
-        if (isActive) {
+        
+        if (windowE.classList.contains('active-window')) {
             if (animate && !isMinimized) playAnimation(windowE, 'alert-animation')
         }
         else setActiveWindow(windowE);

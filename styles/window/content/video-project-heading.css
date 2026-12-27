@@ -1,10 +1,14 @@
-:root {
+.window-content:has(.preview-video-container) {
+    container-type: inline-size;
+}
+
+.window-content:has(.preview-video-container) > :is(.preview-video-container, .text-content) {
     --v: min(56.25cqw, 78cqh);      /* full video height */
     --stage: calc(var(--v) * .74);  /* visible height when collapsed */
     --fade: calc(var(--v) * .5);    /* div top to the collapsed video's bottom edge */
     --gap: calc(var(--fade) * -1);
 }
-.window-content.preview-maximized { --stage: var(--v); --gap: 2cqh; }
+.window-content.preview-maximized > :is(.preview-video-container, .text-content) { --stage: var(--v); --gap: 2cqh; }
 
 .preview-video-container { position: relative; height: var(--stage); overflow: hidden; z-index: -1;
     video,img {
