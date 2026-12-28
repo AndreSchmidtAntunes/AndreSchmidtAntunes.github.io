@@ -11,20 +11,20 @@
 <div class="text-content">
     <button class="toggle-video-button">󰁝</button>
     <h1>c++ renderer</h1>
+    <a href="https://github.com/AndreSchmidtAntunes/uni-freeglut-renderer" class="view-on-github newtab">VIEW ON GITHUB</a>
     <p>
         This is an object rendering system made in C++20, using the <a href="https://github.com/freeglut/freeglut" class="newtab">Freeglut</a> and
         <a href="https://github.com/ocornut/imgui" class="newtab">Imgui</a> libraries.
 	</p>
-    
-    <img class="inline-frame max-width" src="./images/renderer-transforms-showcase.webp"/>
+    <img class="inline-frame large" src="./images/renderer-transforms-showcase.webp"/>
     <p>
-        As shown above, you are able to create a tree of objects connected as parent and child, 
-        with children inheriting the position, rotation, and scale of the parent. Each object can be either a model or a light source, 
-        with both options providing the user with editable transforms.
+        You are able to create a hierarchy of objects connected as parent to children, with children inheriting the 
+        position, rotation, and scale of the parent.
     </p>
     <p>
-        Light objects have a property called emission, which defines the colour of the light source. 
-        Model objects however store the object's mesh, and a material that is applied to it.
+        Objects can be either a model, or a light source. Light objects have a property called emission, 
+        which defines the colour of the light source. Model objects however store the object's mesh, and a material 
+        that is applied to it.
     </p>
     <p>
         The example scene I have made was created with the following code, which you can also find on my GitHub.
@@ -125,10 +125,10 @@ GL_entry_point::<span class="hljs-built_in">GL_entry_point</span>(<span class="h
 	<p>
 		This project makes use of a custom vector and colour system that I developed to simplify the process of 
 		creating scenes with code. You can find this library 
-		<a href="https://github.com/AndreSchmidtAntunes/General-Vectors-Class" class="newtab">here</a>. This project also contains a custom Quaternion struct and Matrix4x4 struct.
+		<a href="https://github.com/AndreSchmidtAntunes/cpp-arbitrary-vectors" class="newtab">here</a>. 
+        This project also contains custom <b>Quaternion</b> and <b>Matrix4x4</b> data structures.
 	</p>
 	<p>
-		This project also parses Wavefront .obj files at runtime, which is why in the project files you will find the 
-		obj files for the voxel teacup and Suzanne the monkey.
+		This project also parses Wavefront .obj files at runtime, allowing any obj mesh to be loaded and added to the scene.
 	</p>
 </div>

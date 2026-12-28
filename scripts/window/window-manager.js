@@ -53,7 +53,7 @@ function spawnWindow(name, savedState) {
 
     if (savedState) {
         const { top, left, width, height, zIndex, isMaximised } = savedState;
-        Object.assign(windowE.style, { top, left, width, height, zIndex });
+        Object.assign(windowE.style, { top, left, width, height });
         windowE.classList.toggle('window-maximized', isMaximised);
         windowActions.registerRestoredWindow(windowE);
     }

@@ -6,9 +6,11 @@
     --pink: #ca88a4;
     --red: #e18383;
 	--orange: #ca9a88;
+	--blue: #77a0ff;
 	--blue-grey: #597695;
 	--light-blue-grey: #88a4caff;
 	--lighter-blue-grey: #adc5ec;
+	
 	--grey: #656e80;
 	--border-width: 0.4cqh;
 }
@@ -22,10 +24,9 @@
 }
 
 .window > .window-titlebar {
-    border-bottom: none;
-    
-    color: var(--lighter-blue-grey);
-    background-color: var(--bg-secondary);
+    border-bottom: var(--border) solid var(--border-width);
+	background-color: var(--bg-secondary);
+	color: var(--lighter-blue-grey);
     
     .window-title {
         font-size: .8em;

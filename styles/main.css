@@ -6,7 +6,8 @@
 @import url('desk-animations.css');
 
 :root {
-	--desktop-aspect-ratio: 1.1904761905;
+	--desktop-aspect-ratio: 1.18165;
+	--body-container-top-offset: 4dvh;
 	color-scheme: dark light;
 }
 
@@ -16,13 +17,11 @@ img {
 	object-fit: contain;
 	
 	image-rendering: -webkit-optimize-contrast; /* Safari < 13 */
-	image-rendering: crisp-edges;              /* Firefox */
-	image-rendering: pixelated;                /* Chrome, Edge, Safari 13+ */
+	image-rendering: pixelated;              /* Firefox */
 	-ms-interpolation-mode: nearest-neighbor;  /* IE */	
 	
 	-webkit-font-smoothing: none;
 	-moz-osx-font-smoothing: grayscale;
-	font-smooth: none;
 }
 
 html, body {
@@ -72,20 +71,16 @@ button:focus-visible {
 }
 
 #top-div {
-	--safe-area-padding-inline: 0;
-	--safe-area-padding-bottom: 0;
-	--safe-area-padding-top: 0;
-	
 	display: flex;
 	align-items: flex-start;
 	justify-content: center;
 	width: 100%;
 	min-height: 100dvh;
 	box-sizing: border-box;
-	padding: var(--safe-area-padding-top) var(--safe-area-padding-inline) var(--safe-area-padding-bottom);
 	
 	> .body-container {
 		position: relative;
+		margin-top: var(--body-container-top-offset);
 		width: 100%;
 		height: 91dvh;
 		flex: 0 0 auto;
@@ -106,10 +101,10 @@ button:focus-visible {
 				height: 100%;
 				box-sizing: border-box;
 				container-type: size;
-				background-color: rgb(72, 255, 0);
+				background-color: black;
 				
 				--site-zoom: 1;
-				--font-mult: calc(2.65cqh * var(--site-zoom));
+				--font-mult: calc(2.35cqh * var(--site-zoom));
 				--font-base: 0px;
 				font-size: var(--font-mult);
 				
@@ -162,7 +157,6 @@ button:focus-visible {
 	max-width: 100dvw;
 	height: var(--taskbar-height);
 	transform: translateX(-50%);
-	-ms-transform: translateX(-50%);
 	z-index: 0;
 	
 	display: flex;
@@ -385,6 +379,8 @@ button:focus-visible {
 	height: 100dvh;
 	overflow: visible;
 	
+	transform: translate(.19cqh, .185cqh);
+	
 	img {
 		position: absolute;
 		top: 50%;
@@ -393,7 +389,6 @@ button:focus-visible {
 		height: 877.6393321251cqh;
 		object-fit: cover;
 		transform: translate(50%, -50%);
-		-ms-transform: translate(50%, -50%);
 		pointer-events: none;
 		image-rendering: smooth;
 	}
@@ -405,7 +400,6 @@ button:focus-visible {
 		left: 50%;
 		top: calc(50% + 57cqh);
 		transform: translate(-50%, -50%);
-		-ms-transform: translate(-50%, -50%);
 		
 		width: 12.5cqh;
 		height: 12.5cqh;
@@ -491,6 +485,5 @@ button:focus-visible {
 	#screen > #taskbar {
 		left: unset;
 		transform: unset;
-		-ms-transform: unset;
 	}
 }
