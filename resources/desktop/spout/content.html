@@ -38,7 +38,28 @@
     </p>
     <img class=" inline-frame large" src="./images/spout-billboard-component-screenshot.png" alt="">
     
-    <a class="include-code" href="./code/update-billboard-state.cs" data-constants="CameraPosition, CameraForward">update-billboard-state.cs</a>
+    <pre><code class="language-csharp hljs" data-constants="CameraPosition, CameraForward" data-highlighted="yes"><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UpdateBillboardState</span>()</span> {
+    <span class="hljs-keyword">if</span> (!m_camera || !m_billboardVisual) <span class="hljs-keyword">return</span>;
+
+    Vector3 look_target = m_camera.transform.position;
+    Vector3 dir_to_cam = (look_target - transform.position).normalized;
+
+    m_billboardVisual.position = dir_to_cam * z_offset + transform.position +
+                                 (m_offset.x * m_camera.transform.right) + (m_offset.y * m_camera.transform.up);
+    <span class="hljs-keyword">if</span> (m_mode == FacingMode.CameraPosition)
+        m_billboardVisual.LookAt(look_target);
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m_mode == FacingMode.CameraForward) {
+        look_target.y = m_billboardVisual.position.y;
+        m_billboardVisual.LookAt(look_target);
+    }
+
+    m_billboardVisual.transform.Rotate(Vector3.forward, m_rotation);
+    <span class="hljs-built_in">float</span> distance_to_camera = (transform.position - m_camera.transform.position).magnitude;
+    <span class="hljs-built_in">float</span> visual_distance_to_camera = (m_billboardVisual.position - m_camera.transform.position).magnitude;
+    m_billboardVisual.localScale = Vector3.one * m_scale * visual_distance_to_camera / distance_to_camera;
+
+    <span class="hljs-keyword">if</span> (m_flip) m_billboardVisual.Rotate(<span class="hljs-number">0</span>, <span class="hljs-number">180</span>, <span class="hljs-number">0</span>);
+}</code></pre>
     
     <p>
         I used my 3D sprite system to create a rudimentary text box as part of the world-building aspect of this module.
@@ -51,7 +72,28 @@
     </p>
     <video class="inline-frame large" autoplay muted loop playsinline src="./videos/spout-dialogue-showcase.webm"></video>
     
-    <a class="include-code" href="./code/cycle-lines.cs" data-constants="Cycle, RepeatLast, CycleRandom">cycle-lines.cs</a>
+    <pre><code class="language-csharp hljs" data-constants="Cycle, RepeatLast, CycleRandom" data-highlighted="yes"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CycleLines</span>()</span> {
+
+    current_line = m_dialogueType <span class="hljs-keyword">switch</span> {
+        DialogueType.Cycle =&gt;  
+            <span class="hljs-comment">// Cyclically increments and resets the current line.</span>
+            current_line = ++current_line % m_dialogue_lines.Length,
+        
+        DialogueType.RepeatLast =&gt; 
+            <span class="hljs-comment">// Increments and resets the current line, then permanently repeats the last line.</span>
+            current_line = Mathf.Min(++current_line, m_dialogue_lines.Length - <span class="hljs-number">1</span>),
+        
+        DialogueType.CycleRandom =&gt;  
+            <span class="hljs-comment">// Get a random line that isn&#x27;t the current line.</span>
+            current_line = (current_line + Random.Range(<span class="hljs-number">1</span>, m_dialogue_lines.Length)) % m_dialogue_lines.Length,
+        
+        _ =&gt; <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> ArgumentOutOfRangeException()
+    };
+    
+    <span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> tmp <span class="hljs-keyword">in</span> DialogueTMPs) {
+        <span class="hljs-keyword">if</span> (tmp.isActiveAndEnabled) tmp.text = m_dialogue_lines[current_line];
+    }
+}</code></pre>
     
     <h3>materials and shaders</h3>
     <p>

@@ -30,7 +30,97 @@
         The example scene I have made was created with the following code, which you can also find on my GitHub.
     </p>
 	
-	<a class="include-code" href="./code/written-scene-example.cpp">written-scene-example.cpp</a>
+	<pre><code class="language-cpp hljs" data-highlighted="yes"><span class="hljs-comment">// hierarchy:</span>
+<span class="hljs-comment">//	root</span>
+<span class="hljs-comment">//	╟══ sun_light</span>
+<span class="hljs-comment">//	╟══ floor</span>
+<span class="hljs-comment">//	╟══	A</span>
+<span class="hljs-comment">//	║	╚══	B</span>
+<span class="hljs-comment">//	║		╚══ C</span>
+<span class="hljs-comment">//	╟══	D</span>
+<span class="hljs-comment">//	║	╚══ light1</span>
+<span class="hljs-comment">//	╚══ light2</span>
+
+<span class="hljs-type">static</span> Scene* scene;
+<span class="hljs-type">static</span> Model* transform_A;
+<span class="hljs-type">static</span> Model* transform_B;
+<span class="hljs-type">static</span> Model* transform_C;
+<span class="hljs-type">static</span> Model* transform_D;
+<span class="hljs-type">static</span> Model* floor_model;
+<span class="hljs-type">static</span> Light* light_1;
+<span class="hljs-type">static</span> Light* light_2;
+
+<span class="hljs-comment">// ...</span>
+
+GL_entry_point::<span class="hljs-built_in">GL_entry_point</span>(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span>* argv[]) : <span class="hljs-built_in">camera</span>(<span class="hljs-keyword">new</span> Camera), <span class="hljs-built_in">deltaTime</span>(<span class="hljs-number">0</span>) {
+	
+	<span class="hljs-comment">// ...</span>
+
+	Material* shiny_blue_material = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Material</span>(Colour::Blue, <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.75</span>, <span class="hljs-number">0.75</span>, <span class="hljs-number">0.75</span>, <span class="hljs-number">1</span>), Colour::White, <span class="hljs-number">1</span>);
+	Material* matt_red_material = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Material</span>(Colour::Red, Colour::Red, Colour::Red, <span class="hljs-number">0.1</span>);
+	Material* bight_green_material = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Material</span>(Colour::Green, Colour::Green, Colour::White, <span class="hljs-number">1</span>);
+	Material* bight_magenta_material = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Material</span>(Colour::Magenta, Colour::Magenta, Colour::White, <span class="hljs-number">1</span>);
+
+	Mesh* suzanne_mesh = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Mesh</span>(<span class="hljs-string">&quot;models/suzanne.obj&quot;</span>);
+	Mesh* cube_mesh = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Mesh</span>(<span class="hljs-string">&quot;models/cube.obj&quot;</span>);
+	Mesh* teapot_mesh = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Mesh</span>(<span class="hljs-string">&quot;models/teapot.obj&quot;</span>);
+
+	Texture2D* penguins_texture = Texture2D::<span class="hljs-built_in">FromFileRAW</span>(<span class="hljs-string">&quot;textures/penguins.raw&quot;</span>, <span class="hljs-number">512</span>, <span class="hljs-number">512</span>);
+	Texture2D* snail_texture = Texture2D::<span class="hljs-built_in">FromFileBMP</span>(<span class="hljs-string">&quot;textures/snail.bmp&quot;</span>);
+
+	scene = <span class="hljs-keyword">new</span> Scene;
+
+	camera-&gt;<span class="hljs-built_in">setScene</span>(scene);
+
+	Light* sun_light = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Light</span>(<span class="hljs-string">&quot;Sun Lighting&quot;</span>, scene-&gt;root, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">-6</span>, <span class="hljs-number">10</span>, <span class="hljs-number">-2.5</span>));
+	sun_light-&gt;light_type = Light_Type::Direction;
+	sun_light-&gt;ambient = Colour::<span class="hljs-built_in">Hex8</span>(<span class="hljs-number">0x8B8477FF</span>);
+	sun_light-&gt;diffuse = Colour::<span class="hljs-built_in">Hex8</span>(<span class="hljs-number">0xDF691BFF</span>);
+	sun_light-&gt;ambient = Colour::<span class="hljs-built_in">Hex8</span>(<span class="hljs-number">0x87692EFF</span>);
+
+	floor_model = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Model</span>(<span class="hljs-string">&quot;floor&quot;</span>, scene-&gt;root, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">-5</span>, <span class="hljs-number">0</span>), Quaternion::Identity, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">100</span>, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>));
+	floor_model-&gt;<span class="hljs-built_in">setMesh</span>(cube_mesh);
+	floor_model-&gt;<span class="hljs-built_in">setTexture</span>(snail_texture);
+
+	transform_A = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Model</span>(<span class="hljs-string">&quot;green suzanne&quot;</span>, scene-&gt;root, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">5</span>, <span class="hljs-number">-1</span>, <span class="hljs-number">-5</span>));
+	transform_A-&gt;local_scale = Vector3::One * <span class="hljs-number">0.5</span>;
+	transform_A-&gt;<span class="hljs-built_in">setMesh</span>(suzanne_mesh);
+	transform_A-&gt;<span class="hljs-built_in">setMaterial</span>(bight_green_material);
+
+	transform_B = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Model</span>(<span class="hljs-string">&quot;cube&quot;</span>, transform_A, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">-10</span>));
+	transform_B-&gt;local_scale = Vector3::One * <span class="hljs-number">10</span>;
+	transform_B-&gt;<span class="hljs-built_in">setMesh</span>(cube_mesh);
+	transform_B-&gt;<span class="hljs-built_in">setMaterial</span>(bight_magenta_material);
+	transform_B-&gt;<span class="hljs-built_in">setTexture</span>(penguins_texture);
+
+	transform_C = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Model</span>(<span class="hljs-string">&quot;red suzanne&quot;</span>, scene-&gt;root, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">-3</span>, <span class="hljs-number">-3</span>, <span class="hljs-number">-4</span>));
+	transform_C-&gt;<span class="hljs-built_in">setParent</span>(transform_B); <span class="hljs-comment">// changed C&#x27;s parent from root to B.</span>
+	transform_C-&gt;local_scale = Vector3::One * <span class="hljs-number">0.2</span>;
+	transform_C-&gt;<span class="hljs-built_in">setMaterial</span>(matt_red_material);
+	transform_C-&gt;<span class="hljs-built_in">setMesh</span>(suzanne_mesh);
+
+	transform_D = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Model</span>(<span class="hljs-string">&quot;tea pot&quot;</span>, scene-&gt;root);
+	transform_D-&gt;local_position = Vector3::Back * <span class="hljs-number">5</span> + Vector3::Left * <span class="hljs-number">2</span> + Vector3::Down * <span class="hljs-number">2</span>;
+	transform_D-&gt;<span class="hljs-built_in">setMesh</span>(teapot_mesh);
+	transform_D-&gt;<span class="hljs-built_in">setTexture</span>(snail_texture);
+	transform_D-&gt;<span class="hljs-built_in">setMaterial</span>(shiny_blue_material);
+
+	light_1 = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Light</span>(<span class="hljs-string">&quot;green light&quot;</span>, transform_D, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">-2</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.5</span>));
+	light_1-&gt;light_type = Light_Type::Position;
+	light_1-&gt;diffuse = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.026f</span>, <span class="hljs-number">0.210f</span>, <span class="hljs-number">0.026f</span>, <span class="hljs-number">1.000f</span>);
+	light_1-&gt;specular = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.022f</span>, <span class="hljs-number">1.000f</span>, <span class="hljs-number">0.271f</span>, <span class="hljs-number">1.000f</span>);
+	light_1-&gt;ambient = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.109f</span>, <span class="hljs-number">0.133f</span>, <span class="hljs-number">0.066f</span>, <span class="hljs-number">1.000f</span>);
+	light_1-&gt;falloff = <span class="hljs-number">0.922</span>;
+
+	light_2 = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Light</span>(<span class="hljs-string">&quot;pink light&quot;</span>, scene-&gt;root, <span class="hljs-built_in">Vector3</span>(<span class="hljs-number">-20</span>, <span class="hljs-number">-10</span>, <span class="hljs-number">1</span>));
+	light_2-&gt;light_type = Light_Type::Position;
+	light_2-&gt;specular = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.200f</span>, <span class="hljs-number">0.000f</span>, <span class="hljs-number">0.000f</span>, <span class="hljs-number">1.000f</span>);
+	light_2-&gt;diffuse = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">0.200f</span>, <span class="hljs-number">0.000f</span>, <span class="hljs-number">0.000f</span>, <span class="hljs-number">1.000f</span>);
+	light_2-&gt;ambient = <span class="hljs-built_in">Colour</span>(<span class="hljs-number">1.000f</span>, <span class="hljs-number">0.210f</span>, <span class="hljs-number">0.210f</span>, <span class="hljs-number">1.000f</span>);
+	light_2-&gt;falloff = <span class="hljs-number">0.889</span>;
+	
+	<span class="hljs-comment">// ...</span>
+}</code></pre>
 	
 	<p>
 		This project makes use of a custom vector and colour system that I developed to simplify the process of 
