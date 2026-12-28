@@ -183,7 +183,7 @@ button:focus-visible {
 		width: 100%;
 		padding: unset !important;
 		
-		height: 1px !important;
+		height: 0.25cqh !important;
 		background-color: rgb(167 154 200 / 0.34);
 		mix-blend-mode: plus-lighter;
 	}

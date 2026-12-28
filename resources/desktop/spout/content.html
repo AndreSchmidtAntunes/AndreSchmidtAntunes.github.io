@@ -4,8 +4,8 @@
 
 <div class="preview-video-container">
     <video autoplay muted loop playsinline
-           src="resources/desktop/spout/videos/spout-gameplay-preview.mp4"
-           poster="resources/desktop/spout/videos/fallback.jxl">
+           src="./videos/spout-gameplay-preview.mp4"
+           poster="./videos/fallback.jxl">
     </video>
 </div>
 <div class="text-content">
@@ -20,14 +20,14 @@
         To make this project, I was tasked with writing a short story and to develop a playable prototype for it.
         In total the project was given 4 weeks from planning to final product.
     </p>
-    <img class="inline-frame large" src="resources/desktop/spout/gifs/spout-clip0.gif">
+    <img class="inline-frame large" src="./gifs/spout-clip0.gif">
     
     <div style="width: 100%; background-color: var(--orange); padding-block: 0.5em;">
         <h2 style="color: var(--bg); margin-top: 0.5em;">PROCESS</h2>
         <div style="align-self: center; font-size: 2em;">
-            <img class="emoji" src="resources/desktop/spout/gifs/spout-spider.gif">
-            <img class="emoji" src="resources/desktop/spout/gifs/spout-spider-sleepy.gif">
-            <img class="emoji" src="resources/desktop/spout/gifs/spout-spider-old.gif">
+            <img class="emoji" src="./gifs/spout-spider.gif">
+            <img class="emoji" src="./gifs/spout-spider-sleepy.gif">
+            <img class="emoji" src="./gifs/spout-spider-old.gif">
         </div>
     </div>
     <h3>3d sprite rendering</h3>
@@ -36,70 +36,29 @@
         providing control of how the sprite follows the camera, the z-offset of the sprite in 3D space,
         and general 2D transformation values.
     </p>
-    <img class=" inline-frame large" src="resources/desktop/spout/images/spout-billboard-component-screenshot.png" alt="">
+    <img class=" inline-frame large" src="./images/spout-billboard-component-screenshot.png" alt="">
     
-    <pre><code class="language-csharp hljs" data-constants="CameraPosition, CameraForward" data-highlighted="yes"><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UpdateBillboardState</span>()</span> {
-    <span class="hljs-keyword">if</span> (!m_camera || !m_billboardVisual) <span class="hljs-keyword">return</span>;
-
-    Vector3 look_target = m_camera.transform.position;
-    Vector3 dir_to_cam = (look_target - transform.position).normalized;
-
-    m_billboardVisual.position = dir_to_cam * z_offset + transform.position +
-                                 (m_offset.x * m_camera.transform.right) + (m_offset.y * m_camera.transform.up);
-    <span class="hljs-keyword">if</span> (m_mode == FacingMode.CameraPosition)
-        m_billboardVisual.LookAt(look_target);
-    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (m_mode == FacingMode.CameraForward) {
-        look_target.y = m_billboardVisual.position.y;
-        m_billboardVisual.LookAt(look_target);
-    }
-
-    m_billboardVisual.transform.Rotate(Vector3.forward, m_rotation);
-    <span class="hljs-built_in">float</span> distance_to_camera = (transform.position - m_camera.transform.position).magnitude;
-    <span class="hljs-built_in">float</span> visual_distance_to_camera = (m_billboardVisual.position - m_camera.transform.position).magnitude;
-    m_billboardVisual.localScale = Vector3.one * m_scale * visual_distance_to_camera / distance_to_camera;
-
-    <span class="hljs-keyword">if</span> (m_flip) m_billboardVisual.Rotate(<span class="hljs-number">0</span>, <span class="hljs-number">180</span>, <span class="hljs-number">0</span>);
-}</code></pre>
+    <a class="include-code" href="./code/update-billboard-state.cs" data-constants="CameraPosition, CameraForward">update-billboard-state.cs</a>
+    
     <p>
         I used my 3D sprite system to create a rudimentary text box as part of the world-building aspect of this module.
     </p>
-    <img class=" inline-frame large" src="resources/desktop/spout/images/spout-dialogue-component-screenshot.png" alt="">
+    <img class=" inline-frame large" src="./images/spout-dialogue-component-screenshot.png" alt="">
     
     <p>
         It has 3 modes; text cycling through a list and resetting, cycling every message in the list
         but then looping the final one, and one that picks a message at random with no back-to-back repeats.
     </p>
-    <video class="inline-frame large" autoplay muted loop playsinline src="resources/desktop/spout/videos/spout-dialogue-showcase.webm"></video>
+    <video class="inline-frame large" autoplay muted loop playsinline src="./videos/spout-dialogue-showcase.webm"></video>
     
-    <pre class="line-numbers"><code class="language-csharp hljs" data-constants="Cycle, RepeatLast, CycleRandom" data-highlighted="yes"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CycleLines</span>()</span> {
-
-    current_line = m_dialogueType <span class="hljs-keyword">switch</span> {
-        DialogueType.Cycle =&gt;  
-            <span class="hljs-comment">// Cyclically increments and resets the current line.</span>
-            current_line = ++current_line % m_dialogue_lines.Length,
-        
-        DialogueType.RepeatLast =&gt; 
-            <span class="hljs-comment">// Increments and resets the current line, then permanently repeats the last line.</span>
-            current_line = Mathf.Min(++current_line, m_dialogue_lines.Length - <span class="hljs-number">1</span>),
-        
-        DialogueType.CycleRandom =&gt;  
-            <span class="hljs-comment">// Get a random line that isn&#x27;t the current line.</span>
-            current_line = (current_line + Random.Range(<span class="hljs-number">1</span>, m_dialogue_lines.Length)) % m_dialogue_lines.Length,
-        
-        _ =&gt; <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> ArgumentOutOfRangeException()
-    };
-    
-    <span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> tmp <span class="hljs-keyword">in</span> DialogueTMPs) {
-        <span class="hljs-keyword">if</span> (tmp.isActiveAndEnabled) tmp.text = m_dialogue_lines[current_line];
-    }
-}</code></pre>
+    <a class="include-code" href="./code/cycle-lines.cs" data-constants="Cycle, RepeatLast, CycleRandom">cycle-lines.cs</a>
     
     <h3>materials and shaders</h3>
     <p>
         All the materials and textures for this project were created using shader-graph.
     </p>
-    <img class="inline-frame max-width" src="resources/desktop/spout/images/spout-materials-preview-screenshot.png" alt="">
-    <img class="inline-frame max-width" src="resources/desktop/spout/images/spout-silk-material-nodes.png" alt="">
+    <img class="inline-frame max-width" src="./images/spout-materials-preview-screenshot.png" alt="">
+    <img class="inline-frame max-width" src="./images/spout-silk-material-nodes.png" alt="">
     <p>
         I tried to invoke an illustrated vibe with these materials by breaking up the straight surfaces. The materials
         use a mixture of their surface normals alongside the view angle of the camera to create inperfections in the
@@ -112,7 +71,7 @@
         mask to make the water more visible the further in you are looking, which gives a sense of depth. To create some
         contact foam, I clamp the depth mask to near the surface of the water, and shade that as white.
     </p>
-    <img class="inline-frame large" src="resources/desktop/spout/gifs/spout-water-shader-editor-showcase.gif" alt="">
+    <img class="inline-frame large" src="./gifs/spout-water-shader-editor-showcase.gif" alt="">
     <p>The effect of the water appearing and disappearing is done with a mixture of 2 methods:</p>
     <ul>
         <li>Pushing the mesh's vertices in the direction of their normals. The amount to push is relative to some

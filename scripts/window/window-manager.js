@@ -1,5 +1,5 @@
-import { generateHash } from "../utils.js";
-import { getWindowContentDir } from "../desktop/desktop-data.js";
+import {generateHash, prependToPaths} from "../utils.js";
+import { windowContentUrl } from "../desktop/desktop-data.js";
 import { resourceUrl } from "../resources-url.js";
 import { createWindowActions } from "./window-actions.js";
 import { initWindowEnvironment } from "./window-environment.js";
@@ -10,7 +10,6 @@ import { setupWindowDataManager } from "./window-data-manager.js";
 
 const windowsContainerE = document.getElementById('windows-container');
 const windowActions = createWindowActions(windowsContainerE);
-
 
 export function initWindowManager() {
     initWindowEnvironment();
@@ -62,15 +61,21 @@ function spawnWindow(name, savedState) {
     // Load base window div
     $(windowE).load(resourceUrl('html/core/window-base.html').href, function () {
         var windowContent = windowE.querySelector(".window-content");
-
+        
+        const contentSrc = resourceUrl(windowContentUrl(name)).href;
+        const contentDirSrc = new URL('.', contentSrc).href;
+        
         // Load inner content into the base div
-        $(windowContent).load(resourceUrl(getWindowContentDir(name)).href,
+        $(windowContent).load(contentSrc,
             function () { // On Content Finished Loading
-
+            
+                // Fix directories in content block
+                prependToPaths(windowContent, contentDirSrc);
+                
                 // Set window Title
                 windowE.querySelector(".window-title").textContent =
                     windowContent.querySelector("meta[data-name='window-title']")?.content;
-
+            
                 // Set content box style
                 windowContent.style.cssText =
                     windowContent.querySelector("meta[data-name='window-content-style']")?.content;

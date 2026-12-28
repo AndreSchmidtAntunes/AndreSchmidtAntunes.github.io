@@ -6,6 +6,6 @@ if (!response.ok) throw new Error(`Could not load desktop data: ${response.statu
 
 export const desktopIconData = await response.json();
 
-export function getWindowContentDir(name) {
+export function windowContentUrl(name) {
     return desktopIconData.windows[name]?.content ?? '';
 }
