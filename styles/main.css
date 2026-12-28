@@ -373,13 +373,14 @@ button:focus-visible {
 
 /* ---- Site background / desk images ---- */
 .div-site-backgrounds-parent {
+	z-index: 1000;
 	pointer-events: none;
 	position: absolute;
 	width: 100dvw;
 	height: 100dvh;
 	overflow: visible;
 	
-	transform: translate(.19cqh, .185cqh);
+	transform: translate(.12cqh, .185cqh);
 	
 	img {
 		position: absolute;
@@ -428,11 +429,11 @@ button:focus-visible {
 	}
 }
 
-#img-90s-desk-pc-off { z-index: 999; }
-#img-90s-desk-pc-turning-on-0 { z-index: 998; }
-#img-90s-desk-pc-turning-on-1 { z-index: 997; }
-#img-90s-desk-pc-turning-on-2 { z-index: 996; }
-#img-90s-desk-pc-on { z-index: 995; }
+#img-90s-desk-pc-off { z-index: 4; }
+#img-90s-desk-pc-turning-on-0 { z-index: 3; }
+#img-90s-desk-pc-turning-on-1 { z-index: 2; }
+#img-90s-desk-pc-turning-on-2 { z-index: 1; }
+#img-90s-desk-pc-on { z-index: 0; }
 
 /* ---- Desktop Mode ---- */
 
