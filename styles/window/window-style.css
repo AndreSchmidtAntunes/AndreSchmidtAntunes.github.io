@@ -28,13 +28,26 @@
     border-bottom: var(--border) solid var(--border-width);
 	background-color: var(--bg-secondary);
 	color: var(--lighter-blue-grey);
-    
+	
+	
+	.window-icon {
+		height: 1.25em;
+		width:auto;
+		align-self: center;
+		margin-block: auto;
+		margin-inline-start: .25rem;
+		margin-inline-end: .75rem;
+	}
     .window-title {
-        font-size: .8em;
+	    font-size: .8em;
 	    align-content: center;
 	    text-align: left;
-	    padding-left: 1cqh;
     }
+}
+
+.window.window-maximized .window-icon {
+	transform: translate(.3cqh, .65cqh);
+	height: 1.25em;
 }
 
 .window.window-maximized .window-title {

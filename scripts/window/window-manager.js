@@ -46,11 +46,10 @@ export function clearAllWindows() {
 
 function spawnWindow(name, savedState) {
 
-    let contentUrl;
-    try {
-        contentUrl = desktopData.windowContentPath(name);
-    } catch (error) {
-        console.error(error);
+    const contentUrl = desktopData.windowContentPath(name);
+    
+    if (!contentUrl) {
+        console.error(`spawnWindow: "${name}": invalid "content" property in desktop-list.json`);
         return null;
     }
     
@@ -82,6 +81,10 @@ function spawnWindow(name, savedState) {
             
                 // Fix directories in content block
                 prependToPaths(windowContent, contentDirSrc);
+                
+                // Set window Icon
+                windowE.querySelector(".window-icon").src = 
+                    resourceUrl(desktopData.windowIconPath(name)).href;
                 
                 // Set window Title
                 windowE.querySelector(".window-title").textContent =

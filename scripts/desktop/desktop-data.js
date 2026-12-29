@@ -16,7 +16,7 @@ function windowContentPath(name) {
     if (isHtml(content)) return content;
     if (noFileExtension(content)) return `${content.replace(/\/$/, '')}/content.html`;
 
-    throw new Error(`window: "${name}" has a "content" that is not an HTML file or folder`);
+    return undefined;
 }
 
 function windowIconPath(name) {
