@@ -21,13 +21,6 @@
         "desktop-name": "blaster-unreal-project.txt",
         "desktop-position": "3/8"
       }
-      ,
-      "loading-test": {
-        "content": "desktop/loading-test",
-        "desktop-name": "loading-test.exe",
-        "desktop-icon": "images/desktop/bubble-loading-wheel.webp",
-        "desktop-position": "4/4"
-      }
     },
     
     "links": {
