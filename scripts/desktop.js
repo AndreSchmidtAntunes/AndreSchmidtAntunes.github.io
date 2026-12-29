@@ -1,9 +1,11 @@
-import { IsPortrait } from './utils.js'
+import {IsPortrait, onOrientationChanged } from './utils.js'
 import { initWindowManager, spawnOrFocusWindow } from './window/window-manager.js'
 
 import { resourceUrl } from './resources-url.js'
 
 import { desktopData } from './desktop/desktop-data.js'
+
+const iconsContainer = document.getElementById('desktop-icons-container');
 
 export async function initDesktopFeatures() {
     initDesktopIcons();
@@ -38,10 +40,9 @@ function decodeImage(image) {
         : Promise.resolve();
 }
 
-const mql = window.matchMedia("(orientation: portrait)");
-
-mql.addEventListener("change", (e) => {
+onOrientationChanged(() => {
     updateDesktopClock();
+    updateDesktopIcons();
 });
 
 function initDesktopClock() {
@@ -76,7 +77,6 @@ function updateDesktopClock() {
 export function initDesktopIcons() {
 
     // Arrow key inputs for keyboard icon selection
-    const iconsContainer = document.getElementById('desktop-icons-container');
     iconsContainer.addEventListener('keydown', (event) => {
         const directions = {
             ArrowUp: { x: 0, y: -1 },
@@ -135,6 +135,8 @@ export function initDesktopIcons() {
         let newIconE = document.createElement("button");
         newIconE.type = "button";
         newIconE.tabIndex = 0;
+        newIconE.dataset.name = name;
+        newIconE.dataset.type = 'windows';
         iconsContainer.appendChild(newIconE);
 
         newIconE.style.gridArea = iconPosition;
@@ -178,6 +180,8 @@ export function initDesktopIcons() {
         newIconE.target = "_blank";
         newIconE.rel = "noopener noreferrer";
         newIconE.title = iconDesktopName;
+        newIconE.dataset.name = name;
+        newIconE.dataset.type = 'links';
         
         newIconE.style.gridArea = iconPosition;
         newIconE.id = name + '-desktop-icon';
@@ -198,8 +202,26 @@ export function initDesktopIcons() {
         iconNameE.innerHTML = iconDesktopName;
     }
     
-    // Sorts desktop icons in the DOM from left to right, top to bottom.
+    updateDesktopIcons();
+}
+
+function updateDesktopIcons() {
     const icons = Array.from(iconsContainer.querySelectorAll('.desktop-icon'));
+    const isPortrait = IsPortrait();
+
+    for (const icon of icons) {
+        const name = icon.dataset.name;
+        const type = icon.dataset.type;
+        
+        if (type === 'windows') {
+            icon.style.gridArea = desktopData.windowGridPosition(name, isPortrait);
+        }
+        else { // 'links'
+            icon.style.gridArea = desktopData.linkGridPosition(name, isPortrait);
+        }
+    }
+
+    // Sorts desktop icons in the DOM from left to right, top to bottom.
     icons.sort((a, b) => {
         const aRect = a.getBoundingClientRect();
         const bRect = b.getBoundingClientRect();
@@ -207,9 +229,3 @@ export function initDesktopIcons() {
     });
     icons.forEach(icon => iconsContainer.appendChild(icon));
 }
-
-function setDpr() { // Gives CSS access to device pixel ratio
-    document.documentElement.style.setProperty("--devicePixelRatio", devicePixelRatio);
-}
-addEventListener("resize", setDpr);
-setDpr();

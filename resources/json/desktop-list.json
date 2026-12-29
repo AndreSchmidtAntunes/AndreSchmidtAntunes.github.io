@@ -3,23 +3,26 @@
       "about-me": {
         "content": "desktop/about-me",
         "desktop-name": "about-me.txt",
-        "desktop-position": "2/1"
+        "desktop-position": "2/1",
+        "desktop-mobile-position": "2/3"
       },
-      "spout": {
-        "content": "desktop/spout",
-        "desktop-name": "spout-unity-project.txt",
-        "desktop-position": "4/8"
-      },
-
       "freeglut-renderer": {
         "content": "desktop/freeglut-renderer",
         "desktop-name": "cpp-3d-renderer.txt",
-        "desktop-position": "2/8"
+        "desktop-position": "2/8",
+        "desktop-mobile-position": "4/3"
+      },
+      "spout": {
+        "content": "desktop/spout",
+        "desktop-name": "spout-unity-game.txt",
+        "desktop-position": "4/8",
+        "desktop-mobile-position": "5/3"
       },
       "blaster": {
         "content": "desktop/blaster",
-        "desktop-name": "blaster-unreal-project.txt",
-        "desktop-position": "3/8"
+        "desktop-name": "blaster-unreal-game.txt",
+        "desktop-position": "3/8",
+        "desktop-mobile-position": "6/3"
       }
     },
     
@@ -28,19 +31,22 @@
         "url": "https://github.com/AndreSchmidtAntunes/",
         "desktop-name": "GitHub.lnk",
         "desktop-icon": "desktop/github/icon.webp",
-        "desktop-position": "1/1"
+        "desktop-position": "1/1",
+        "desktop-mobile-position": "1/1"
       },
       "linkedin": {
         "url": "https://www.linkedin.com/in/andre-schmidt-antunes/",
         "desktop-name": "LinkedIn.lnk",
         "desktop-icon": "desktop/linkedin/icon.webp",
-        "desktop-position": "1/2"
+        "desktop-position": "1/2",
+        "desktop-mobile-position": "1/2"
       },
       "email": {
         "url": "mailto:schmidt.antunes.andre@gmail.com",
         "desktop-name": "email.lnk",
         "desktop-icon": "desktop/email/icon.webp",
-        "desktop-position": "1/3"
+        "desktop-position": "1/3",
+        "desktop-mobile-position": "1/3"
       }
     } 
 } 

@@ -23,7 +23,7 @@ pre:has(>#windows-container) {
 }
 
 .window {
-    --resizer-contact-area: 1cqw;
+    --resizer-contact-area: 1.75cqh;
     --resizer-contact-padding: 5px;
     --titlebar-size: calc(3.5cqh + var(--font-base));
     
@@ -38,7 +38,7 @@ pre:has(>#windows-container) {
     z-index: 3;
     transform: none;
     
-    min-width: 15cqw;
+    min-width: 20cqh;
     min-height: calc(var(--titlebar-size) + 1cqh);
 }
 
@@ -83,6 +83,7 @@ pre:has(>#windows-container) {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        
     }
     
     .control-buttons-container {
@@ -134,6 +135,7 @@ pre:has(>#windows-container) {
     left: 0 !important;
     top: 0 !important;
     
+    max-width: 100% !important;
     min-width: 100% !important;
     width: 100% !important;
     
@@ -167,7 +169,7 @@ pre:has(>#windows-container) {
     
     .window-title {
         /*padding-top: .825cqh !important;*/
-        padding-left: 1.5cqw !important;
+        padding-left: .75cqh !important;
     }
 }
 

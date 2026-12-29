@@ -32,6 +32,8 @@
 	
 	.window-icon {
 		height: 1.25em;
+		
+		max-height: 95%;
 		width:auto;
 		align-self: center;
 		margin-block: auto;

@@ -1,5 +1,17 @@
 export function IsPortrait() { return document.body.classList.contains('mobile'); }
 
+export function onOrientationChanged(callback) {
+    let wasPortrait = IsPortrait();
+
+    return onClassChange(document.body, () => {
+        const isPortrait = IsPortrait();
+        if (isPortrait !== wasPortrait) {
+            wasPortrait = isPortrait;
+            callback(isPortrait);
+        }
+    });
+}
+
 export const generateHash = (string) => {
     let hash = 0;
     for (const char of string) {
@@ -71,4 +83,26 @@ export function waitForResources(root, timeout = 5000) {
             .map(el => wait(el, ['load', 'error'], el.sheet)),
         document.fonts.ready,
     ]);
+}
+
+// https://seanmcp.com/articles/listen-for-class-change-in-javascript/
+export function onClassChange(node, callback) {
+    let lastClassString = node.classList.toString();
+
+    const mutationObserver = new MutationObserver((mutationList) => {
+        for (const item of mutationList) {
+            if (item.attributeName === "class") {
+                const classString = node.classList.toString();
+                if (classString !== lastClassString) {
+                    callback(mutationObserver);
+                    lastClassString = classString;
+                    break;
+                }
+            }
+        }
+    });
+
+    mutationObserver.observe(node, { attributes: true });
+
+    return mutationObserver;
 }

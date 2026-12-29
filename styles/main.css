@@ -151,6 +151,10 @@ button:focus-visible {
 /* Windows stack vertically (the .window rules live in window-logic.css) */
 
 #taskbar {
+	
+	--taskbar-bg: #141429FF;
+	--taskbar-bg-secondary: #322C49FF;
+	
 	position: absolute;
 	bottom: 0;
 	left: 50%;
@@ -164,7 +168,7 @@ button:focus-visible {
 	flex-direction: row;
 	align-items: stretch;
 	
-	background-color: rgb(20 20 41);
+	background-color: var(--taskbar-bg);
 	
 	> * {
 		height: 100%;
@@ -179,7 +183,7 @@ button:focus-visible {
 		padding: unset !important;
 		
 		height: 0.25cqh !important;
-		background-color: rgb(167 154 200 / 0.34);
+		background-color: var(--taskbar-bg-secondary);
 		mix-blend-mode: plus-lighter;
 	}
 
@@ -193,13 +197,14 @@ button:focus-visible {
 	}
 
 	.taskbar-window {
-		flex: 0 0 15cqw;
+		flex: 1 1 15cqh;
 		min-width: 0;
-		max-width: 15cqw;
+		max-width: 15cqh;
+		width: fit-content;
 		display: flex;
 		align-items: center;
-		gap: 0.75cqw;
-		padding: 0 1cqw;
+		gap: 0.75cqh;
+		padding: 0 1cqh;
 		border-right: 0.25cqh solid rgb(167 154 200 / 0.34);
 		cursor: pointer;
 		font: inherit;
@@ -240,14 +245,16 @@ button:focus-visible {
 		flex: 0 0 auto;
 		display: flex;
 		align-items: center;
-		height: 100%;
+		align-self: center;
+		height: 50%;
 		margin: 0;
-		padding-inline: 2cqw;
-		background-color: #699d9f;
+		padding-inline: 2cqh;
+		border-left: 0.25cqh solid rgb(50 44 73);
+		
 		
 		> #taskbar-clock-p {
 			font-family: dogicapixel, monospace;
-			color: rgb(20 20 41);
+			color: var(--lighter-blue-grey);
 			font-weight: bold;
 			font-size: .65em;
 		}
@@ -372,6 +379,10 @@ button:focus-visible {
 	}
 }
 
+.screen-overlay-effect {
+	display: none;
+}
+
 /* ---- Site background / desk images ---- */
 .div-site-backgrounds-parent {
 	z-index: 1000;
@@ -487,5 +498,11 @@ button:focus-visible {
 	#screen > #taskbar {
 		left: unset;
 		transform: unset;
+	}
+	
+	.screen-overlay-effect {
+		display: block;
+		position: absolute;
+		pointer-events: none;
 	}
 }

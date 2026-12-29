@@ -39,8 +39,8 @@ function windowDesktopName(name) {
     return getData(name, 'windows')['desktop-name'];
 }
 
-function windowDesktopGridPosition(name) {
-    return getData(name, 'windows')['desktop-position'];
+function windowDesktopGridPosition(name, mobile = false) {
+    return getData(name, 'windows')[mobile ? 'desktop-mobile-position' : 'desktop-position'];
 }
 
 function desktopLinkIconPath(name) {
@@ -60,8 +60,8 @@ function desktopLinkDesktopName(name) {
     return getData(name, 'links')['desktop-name'];
 }
 
-function desktopLinkDesktopGridPosition(name) {
-    return getData(name, 'links')['desktop-position'];
+function desktopLinkDesktopGridPosition(name, mobile = false) {
+    return getData(name, 'links')[mobile ? 'desktop-mobile-position' : 'desktop-position'];
 }
 
 function getWindowDataItem(name, item) {
