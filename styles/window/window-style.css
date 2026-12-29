@@ -19,6 +19,7 @@
     border: var(--border) solid var(--border-width);
     font-family: 'caskaydiaCove', monospace;
 	background-color: var(--bg);
+	
 	text-align: center;
 	transform-origin: center !important;
 }

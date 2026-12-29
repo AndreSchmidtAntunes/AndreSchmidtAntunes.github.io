@@ -1,5 +1,5 @@
-import { desktopIconData } from "../desktop/desktop-data.js";
 import { resourceUrl } from "../resources-url.js";
+import { desktopData } from "../desktop/desktop-data.js";
 
 export function initWindowTaskbar(windowsContainer, toggleMinimized, focusWindow) {
     const taskbarWindows = document.getElementById('taskbar-windows');
@@ -9,7 +9,7 @@ export function initWindowTaskbar(windowsContainer, toggleMinimized, focusWindow
         const buttons = getTaskbarWindows(windowsContainer, initializedWindows).map(windowE => {
             const name = windowE.dataset.name;
             const title = windowE.querySelector('.window-title')?.textContent?.trim() || name;
-            const iconPath = desktopIconData.windows[name]?.['desktop-icon'];
+            const iconPath = desktopData.windowIconPath(name);
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'taskbar-window';

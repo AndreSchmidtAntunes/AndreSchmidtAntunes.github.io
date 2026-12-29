@@ -1,5 +1,5 @@
 import {generateHash, prependToPaths, waitForResources} from "../utils.js";
-import { windowContentUrl } from "../desktop/desktop-data.js";
+import { desktopData } from "../desktop/desktop-data.js";
 import { resourceUrl } from "../resources-url.js";
 import { createWindowActions } from "./window-actions.js";
 import { initWindowEnvironment } from "./window-environment.js";
@@ -31,10 +31,10 @@ export function spawnOrFocusWindow(name, savedState, animate = true) {
         windowActions.focusWindow(windowE, animate);
     }
     else {
-        
         windowE = spawnWindow(name, savedState);
-        onLoadListener(windowE).then(onWindowLoaded);
+        if (!windowE) return null;
 
+        onLoadListener(windowE).then(onWindowLoaded);
         if (animate) windowActions.playAnimation(windowE, "open-animation");
     }
     return windowE;
@@ -45,6 +45,14 @@ export function clearAllWindows() {
 }
 
 function spawnWindow(name, savedState) {
+
+    let contentUrl;
+    try {
+        contentUrl = desktopData.windowContentPath(name);
+    } catch (error) {
+        console.error(error);
+        return null;
+    }
     
     let windowE = document.createElement('div');
     let windowContent;
@@ -65,8 +73,7 @@ function spawnWindow(name, savedState) {
     // Load base window div
     $(windowE).load(resourceUrl('html/core/window-base.html').href, function () {
         windowContent = windowE.querySelector(".window-content");
-
-        const contentSrc = resourceUrl(windowContentUrl(name)).href;
+        const contentSrc = resourceUrl(contentUrl).href;
         const contentDirSrc = new URL('.', contentSrc).href;
         
         // Load inner content into the base div
@@ -84,7 +91,7 @@ function spawnWindow(name, savedState) {
                 windowContent.style.cssText =
                     windowContent.querySelector("meta[data-name='window-content-style']")?.content;
                 
-                // hide all of content while loading
+                // Hide all content while loading
                 windowContent.style.contentVisibility = "hidden";
 
                 // Set default position ([top left X] [top left Y] [bottom right X] [bottom right Y])
@@ -132,6 +139,10 @@ function spawnWindow(name, savedState) {
 
                 const pending = [];
                 windowContent.waitUntil = promise => pending.push(promise);
+
+                const loadDelay = Number(windowContent.querySelector("meta[data-name='window-load-delay']")?.content);
+                if (Number.isFinite(loadDelay) && loadDelay > 0)
+                    pending.push(new Promise(resolve => setTimeout(resolve, loadDelay)));
 
                 windowsContainerE.dispatchEvent(
                     new CustomEvent('window-spawned', { detail: windowE })

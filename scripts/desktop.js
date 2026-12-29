@@ -1,8 +1,9 @@
 import { IsPortrait } from './utils.js'
 import { initWindowManager, spawnOrFocusWindow } from './window/window-manager.js'
 
-import { desktopIconData } from './desktop/desktop-data.js'
 import { resourceUrl } from './resources-url.js'
+
+import { desktopData } from './desktop/desktop-data.js'
 
 export async function initDesktopFeatures() {
     initDesktopIcons();
@@ -125,13 +126,11 @@ export function initDesktopIcons() {
     });
     
     // Icons that open windows
-    for (const windowData of Object.entries(desktopIconData.windows)) {
-
-        let name = windowData[0];
+    for (const name of desktopData.windowNameList()) {
         
-        let iconSrc = windowData[1]["desktop-icon"];
-        let iconDesktopName = windowData[1]["desktop-name"];
-        let iconPosition = windowData[1]["desktop-position"];
+        let iconSrc = desktopData.windowIconPath(name);
+        let iconDesktopName = desktopData.windowDesktopName(name);
+        let iconPosition = desktopData.windowGridPosition(name);
 
         let newIconE = document.createElement("button");
         newIconE.type = "button";
@@ -162,13 +161,12 @@ export function initDesktopIcons() {
     }
 
     // Icons that link to external sites
-    for (const linkData of Object.entries(desktopIconData.links)) {
+    for (const name of desktopData.linkNameList()) {
         
-        let name = linkData[0];
-        let url = linkData[1]["url"];
-        let iconSrc = linkData[1]["desktop-icon"];
-        let iconDesktopName = linkData[1]["desktop-name"];
-        let iconPosition = linkData[1]["desktop-position"];
+        let url = desktopData.linkUrl(name);
+        let iconSrc = desktopData.linkIconPath(name);
+        let iconDesktopName = desktopData.linkDesktopName(name);
+        let iconPosition = desktopData.linkGridPosition(name);
 
         let newIconE = document.createElement("a");
         iconsContainer.appendChild(newIconE);

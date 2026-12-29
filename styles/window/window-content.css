@@ -3,6 +3,7 @@
 @import url('content/video-project-heading.css');
 
 .window-content {
+    
     font-family: 'caskaydiaCove', monospace;
     background-color: transparent;
     color: var(--light-blue-grey);

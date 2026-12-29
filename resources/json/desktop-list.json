@@ -1,29 +1,32 @@
 {
     "windows": {
       "about-me": {
-        "content": "desktop/about-me/content.html",
+        "content": "desktop/about-me",
         "desktop-name": "about-me.txt",
-        "desktop-icon": "desktop/about-me/icon.png",
         "desktop-position": "2/1"
       },
       "spout": {
-        "content": "desktop/spout/content.html",
+        "content": "desktop/spout",
         "desktop-name": "spout-unity-project.txt",
-        "desktop-icon": "desktop/spout/icon.webp",
         "desktop-position": "4/8"
       },
 
       "freeglut-renderer": {
-        "content": "desktop/freeglut-renderer/content.html",
+        "content": "desktop/freeglut-renderer",
         "desktop-name": "cpp-3d-renderer.txt",
-        "desktop-icon": "desktop/freeglut-renderer/icon.webp",
         "desktop-position": "2/8"
       },
       "blaster": {
-        "content": "desktop/blaster/content.html",
+        "content": "desktop/blaster",
         "desktop-name": "blaster-unreal-project.txt",
-        "desktop-icon": "desktop/blaster/icon.webp",
         "desktop-position": "3/8"
+      }
+      ,
+      "loading-test": {
+        "content": "desktop/loading-test",
+        "desktop-name": "loading-test.exe",
+        "desktop-icon": "images/desktop/bubble-loading-wheel.webp",
+        "desktop-position": "4/4"
       }
     },
     
