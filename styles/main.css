@@ -2,6 +2,7 @@
 @import url('window/window-logic.css');
 @import url('window/window-style.css');
 @import url('window/window-content.css');
+@import url('window/window-content-loading.css');
 @import url('window/window-animations.css');
 @import url('desk-animations.css');
 

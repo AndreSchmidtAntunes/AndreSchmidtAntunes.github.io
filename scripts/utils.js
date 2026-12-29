@@ -43,3 +43,32 @@ export function getFileExtension(path) {
     const dot = filename.lastIndexOf('.');
     return dot > 0 ? filename.slice(dot + 1).toLowerCase() : '';
 }
+
+
+// Wait for element resources to load
+
+function settled(el, events, alreadyDone, timeout) {
+    if (alreadyDone) return Promise.resolve();
+    return new Promise(resolve => {
+        const done = () => { clearTimeout(timer); resolve(); };
+        const timer = setTimeout(done, timeout);
+        events.forEach(e => el.addEventListener(e, done, { once: true }));
+    });
+}
+
+export function waitForResources(root, timeout = 5000) {
+    const find = selector => [...root.querySelectorAll(selector)];
+    const wait = (el, events, done = false) => settled(el, events, done, timeout);
+
+    return Promise.all([
+        ...find('img:not([loading="lazy"])')
+            .map(el => wait(el, ['load', 'error'], el.complete)),
+        ...find('video:not([preload="none"]), audio:not([preload="none"])')
+            .map(el => wait(el, ['loadedmetadata', 'error'], el.readyState >= 1 || el.error)),
+        ...find('iframe[src]:not([loading="lazy"]), iframe[srcdoc]:not([loading="lazy"]), embed[src], object[data]')
+            .map(el => wait(el, ['load', 'error'])),
+        ...find('link[rel="stylesheet"]')
+            .map(el => wait(el, ['load', 'error'], el.sheet)),
+        document.fonts.ready,
+    ]);
+}

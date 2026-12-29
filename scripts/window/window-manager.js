@@ -1,4 +1,4 @@
-import {generateHash, prependToPaths} from "../utils.js";
+import {generateHash, prependToPaths, waitForResources} from "../utils.js";
 import { windowContentUrl } from "../desktop/desktop-data.js";
 import { resourceUrl } from "../resources-url.js";
 import { createWindowActions } from "./window-actions.js";
@@ -31,7 +31,10 @@ export function spawnOrFocusWindow(name, savedState, animate = true) {
         windowActions.focusWindow(windowE, animate);
     }
     else {
+        
         windowE = spawnWindow(name, savedState);
+        onLoadListener(windowE).then(onWindowLoaded);
+
         if (animate) windowActions.playAnimation(windowE, "open-animation");
     }
     return windowE;
@@ -44,6 +47,7 @@ export function clearAllWindows() {
 function spawnWindow(name, savedState) {
     
     let windowE = document.createElement('div');
+    let windowContent;
     
     windowE.className = 'window';
     windowE.id = generateHash(name).toString();
@@ -60,8 +64,8 @@ function spawnWindow(name, savedState) {
     
     // Load base window div
     $(windowE).load(resourceUrl('html/core/window-base.html').href, function () {
-        var windowContent = windowE.querySelector(".window-content");
-        
+        windowContent = windowE.querySelector(".window-content");
+
         const contentSrc = resourceUrl(windowContentUrl(name)).href;
         const contentDirSrc = new URL('.', contentSrc).href;
         
@@ -79,6 +83,9 @@ function spawnWindow(name, savedState) {
                 // Set content box style
                 windowContent.style.cssText =
                     windowContent.querySelector("meta[data-name='window-content-style']")?.content;
+                
+                // hide all of content while loading
+                windowContent.style.contentVisibility = "hidden";
 
                 // Set default position ([top left X] [top left Y] [bottom right X] [bottom right Y])
                 let defaultStateStr =
@@ -123,17 +130,26 @@ function spawnWindow(name, savedState) {
 
                 windowActions.setActiveWindow(windowE);
 
+                const pending = [];
+                windowE.waitUntil = promise => pending.push(promise);
+
                 windowsContainerE.dispatchEvent(
-                    new CustomEvent('window-spawned', {
-                        detail: windowE
-                    })
+                    new CustomEvent('window-spawned', { detail: windowE })
                 );
-                
-                // Retrieve stored scrollTop value after window-spawned callback
-                
-                windowContent.scrollTop = savedState?.scrollTop ?? 0;
-                windowE.dataset.loaded = 'true';
-                windowE.dispatchEvent(new Event('window-loaded'));
+
+                pending.push(waitForResources(windowContent).then(results => {
+                    for (const { el, status } of results) {
+                        if (status !== 'loaded') console.warn(`${name}: ${status}`, el);
+                    }
+                }));
+
+                // allSettled: one broken image or failed task won't block the window forever
+                Promise.allSettled(pending).then(() => {
+                    windowContent.style.contentVisibility = "visible";
+                    windowContent.scrollTop = savedState?.scrollTop ?? 0;
+                    windowE.dataset.loaded = 'true';
+                    windowE.dispatchEvent(new Event('window-loaded'));
+                });
                 
                 let scrollTimer;
                 windowContent.addEventListener('scroll', () => {
@@ -149,4 +165,20 @@ function spawnWindow(name, savedState) {
         );
     });
     return windowE;
+}
+
+function onLoadListener(windowE) {
+    if (windowE.dataset.loaded === 'true') return Promise.resolve(windowE);
+    return new Promise(resolve =>
+        windowE.addEventListener('window-loaded', () => resolve(windowE), { once: true }));
+}
+
+function onWindowLoaded(windowE) {
+    
+    // do stuff when loaded?
+    
+    let content = windowE.querySelector('.window-content');
+    if (!content) throw new Error('Window spawned failed.');
+
+    windowE.querySelector(".window-content-loading-wheel")?.remove();
 }

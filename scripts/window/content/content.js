@@ -25,7 +25,7 @@ function initScrollUpdater(windowE) {
     windowContent.addEventListener(
         'scroll',
         () => updateScrollState(windowContent),
-        {passive: true}
+        { passive: true }
     );
 
     updateScrollState(windowContent);
