@@ -13,8 +13,12 @@ if (customTypes)
     await loadTypes(new URL('./custom-types.json', import.meta.url));
 
 export function initCodeHighlighting(windowsContainer) {
-    windowsContainer.addEventListener("window-spawned", (event) => 
-        includeCodeFromLink(event.detail).then(() =>  highlightAllCodeInWindow(event.detail)));
+    windowsContainer.addEventListener('window-spawned', event => {
+        const windowContent = event.detail.querySelector('.window-content');
+        windowContent.waitUntil(
+            includeCodeFromLink(event.detail).then(() => highlightAllCodeInWindow(event.detail))
+        );
+    });
 }
 
 async function highlightAllCodeInWindow(windowE) {

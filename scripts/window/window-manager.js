@@ -131,12 +131,12 @@ function spawnWindow(name, savedState) {
                 windowActions.setActiveWindow(windowE);
 
                 const pending = [];
-                windowE.waitUntil = promise => pending.push(promise);
+                windowContent.waitUntil = promise => pending.push(promise);
 
                 windowsContainerE.dispatchEvent(
                     new CustomEvent('window-spawned', { detail: windowE })
                 );
-
+                
                 pending.push(waitForResources(windowContent).then(results => {
                     for (const { el, status } of results) {
                         if (status !== 'loaded') console.warn(`${name}: ${status}`, el);
