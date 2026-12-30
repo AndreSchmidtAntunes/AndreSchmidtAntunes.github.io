@@ -1,0 +1,65 @@
+<meta data-name="window-title" content="Settings"/>
+<meta data-name="window-content-style" content="overflow: hidden; overflow-y: scroll !important;"/>
+<meta data-name="window-default-state" content="5 5 40 70"/>
+
+
+<div id="settings" style="padding-inline: 2cqh" class="align-left">
+    <h2>Settings</h2>
+    <br>
+    <input type="checkbox" id="checkbox-overlay-effects" checked>
+    <label for="checkbox-overlay-effects"><b>Screen Overlay Effect</b></label>
+    <br><br>
+    <fieldset> <legend>Clock Type</legend>
+        
+        <span>
+            <input type="radio" name="clock-type" value="hide" id="radio-clock-hide">
+            <label for="radio-clock-hide">Hide</label><br>
+        </span>
+
+        <span class="desktop-only">
+            <input type="radio" name="clock-type" value="small" id="radio-clock-small">
+            <label for="radio-clock-small">Small</label> <br>
+            <input type="radio" name="clock-type" value="large" id="radio-clock-large">
+            <label for="radio-clock-large">Full</label> <br>
+        </span>
+        <span class="mobile-only">
+            <input type="radio" name="clock-type" value="show" id="radio-clock-show">
+            <label for="radio-clock-show">Show</label> <br>
+        </span>
+        <span>
+            <input type="radio" name="clock-type" value="auto" id="radio-clock-auto" checked>
+            <label for="radio-clock-auto">Auto</label><br>
+        </span>
+
+    </fieldset>
+</div>
+
+<script type="module">
+    import { initCheckbox, initRadios } from "./scripts/settings.js";
+    import { updateDesktopClock } from "./scripts/window/window-taskbar.js";
+    import { isPortrait, onOrientationChanged } from "./scripts/utils.js";
+    initCheckbox(document.getElementById('checkbox-overlay-effects'), 'data-settings-checkbox-overlay-effects');
+    
+    // Initialise clock settings
+    initRadios('clock-type', 'data-settings-radio-clock-type', updateDesktopClock);
+    onOrientationChanged(()=> {
+        const currentCheckedE = document.querySelector(`input[name="clock-type"]:checked`);
+        
+        if (!currentCheckedE) return;
+        
+        const clockType = currentCheckedE.value;
+        const autoTypes = isPortrait() ? ['small', 'large'] : ['show'];
+        
+        // If current clock mode does not match the viewport orientation
+        if (autoTypes.includes(clockType)) {
+            
+            // Reset clock mode back to auto 
+            document.body.dataset.settingsRadioClockType = 'auto';
+            localStorage.setItem('data-settings-radio-clock-type', 'auto');
+            
+            currentCheckedE.checked = false;
+            document.querySelector('input#radio-clock-auto').checked = true;
+            console.log(currentCheckedE.checked);
+        }
+    })
+</script>

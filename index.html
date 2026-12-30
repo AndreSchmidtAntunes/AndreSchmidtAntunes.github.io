@@ -1,11 +1,13 @@
-<!--  | Welcome to my abode,   |  -->
+<!--  | Welcome to my abode;   |  -->
 <!--  | Feel free to take      |  -->
-<!--  | whatever You'd like!   |  -->
+<!--  | any Js or CSS that     |  -->
+<!--  | you'd like!            |  -->
 <!--  \________  ______________/  -->
 <!--           |/                 -->
 <!--       |\___/,|     (`\       -->
 <!--     _.|o  o  |_     ) )      -->
 <!----(((---(((--------------------->
+<!--TODO: Reduced motion compatibility-->
 <!DOCTYPE html>
 <html lang="en" title="Cheese's Desktop">
 <head> <title>Portfolio • Andre Schmidt-Antunes</title> <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +31,7 @@
                 <div id="desktop">
                     <!-- Container for wallpaper and background props -->
                     <div id="wallpaper-container">
-                        <img id="wallpaper" data-startup-src="resources/images/desktop/wallpaper/desktop-bg-dithered.webp" alt="">
+                        <img width="250" height="210" id="wallpaper" data-startup-src="resources/images/desktop/wallpaper/desktop-bg-dithered.webp" alt="">
                     </div>
                 </div>
                 <div class="absolute-fill-parent">
@@ -44,20 +46,20 @@
                 </div>
 
                 <pre class="auto-scroll"><div id="windows-container" class="auto-scroll"></div></pre>
-
+                
+                <div id="screen-overlays">
+                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.55; z-index: 3;"    data-startup-src="resources/images/desktop/overlay-effect-vignett.webp" alt="">
+                    <img width="1250" height="1050" style="mix-blend-mode: color-burn; opacity: 0.02; z-index: 2;"  data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
+                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.015; z-index: 1;" data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
+                </div>
             </div> <!-- screen -->
         </div> <!-- screen-parent -->
-        
-        <img class="screen-overlay-effect" style="mix-blend-mode: multiply; opacity: 0.55; z-index: 999;" data-startup-src="resources/images/desktop/overlay-effect-vignett.webp" alt="">
-        <img class="screen-overlay-effect" style="mix-blend-mode: color-burn; opacity: 0.025; z-index: 998;" data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
-        <img class="screen-overlay-effect" style="mix-blend-mode: multiply; opacity: 0.01125; z-index: 997;" data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
-        
         <div class="div-site-backgrounds-parent">
-            <img data-src="resources/images/desk/90s-desk-pc-off.webp" data-initial-pc="off" alt="" id="img-90s-desk-pc-off">
-            <img data-src="resources/images/desk/90s-desk-pc-turning-on-0.webp" alt="" id="img-90s-desk-pc-turning-on-0">
-            <img data-src="resources/images/desk/90s-desk-pc-turning-on-1.webp" alt="" id="img-90s-desk-pc-turning-on-1">
-            <img data-src="resources/images/desk/90s-desk-pc-turning-on-2.webp" alt="" id="img-90s-desk-pc-turning-on-2">
-            <img data-src="resources/images/desk/90s-desk-pc-on.webp" data-initial-pc="on" alt="" id="img-90s-desk-pc-on">
+            <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-off.webp" data-initial-pc="off" alt="" id="img-90s-desk-pc-off">
+            <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-turning-on-0.webp" alt="" id="img-90s-desk-pc-turning-on-0">
+            <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-turning-on-1.webp" alt="" id="img-90s-desk-pc-turning-on-1">
+            <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-turning-on-2.webp" alt="" id="img-90s-desk-pc-turning-on-2">
+            <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-on.webp" data-initial-pc="on" alt="" id="img-90s-desk-pc-on">
             <button id="desk-pc-on-button" title="Power Button" aria-label="Turn computer on or off"></button>
             <span id="desk-loading-status" class="desk-loading-status" role="status" aria-live="polite" hidden>Loading desk layers…</span>
         </div>
@@ -83,6 +85,20 @@
                     initialImage.decoding = 'async';
                     initialImage.src = initialImage.dataset.src;
                 }
+                
+                // Set body class to either desktop or mobile depending on viewport width.
+                
+                const desktopQuery = window.matchMedia('(min-width: 640px)');
+
+                function updateDesktopClass(e) {
+                    const classList = document.body.classList;
+                    classList.toggle('desktop', e.matches);
+                    classList.toggle('mobile', !e.matches);
+                }
+
+                updateDesktopClass(desktopQuery);
+                desktopQuery.addEventListener('change', updateDesktopClass);
+          
             })();
         </script>
     </div> <!-- body-container -->

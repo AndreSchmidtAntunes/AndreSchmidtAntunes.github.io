@@ -1,9 +1,10 @@
 import { initDesktopFeatures } from './desktop.js'
 import { initDeskLayers, loadRemainingDeskLayers } from './desk.js'
 import { initSiteScale } from './site-scale.js';
+import { initSettings } from './settings.js'
 
-const screenE = document.getElementById('screen');
-initSiteScale(screenE);
+initSettings();
+initSiteScale(document.getElementById('screen'));
 
 async function initializeDesktop() {
     try {

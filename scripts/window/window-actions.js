@@ -1,4 +1,4 @@
-import { IsPortrait } from "../utils.js";
+import { isPortrait } from "../utils.js";
 
 export function createWindowActions(windowsContainerE) {
     let windowOrderList = [];
@@ -59,7 +59,7 @@ export function createWindowActions(windowsContainerE) {
         const isMaximized = windowE.classList.toggle('window-maximized');
         button.textContent = isMaximized ? '󰖲' : '󰖯';
 
-        if (IsPortrait()) {
+        if (isPortrait()) {
             if (isMaximized)
                 storedScrollTop = windowsContainerE.scrollTop;
 

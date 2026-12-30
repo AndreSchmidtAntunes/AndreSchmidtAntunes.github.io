@@ -2,7 +2,6 @@ import {generateHash, prependToPaths, waitForResources} from "../utils.js";
 import { desktopData } from "../desktop/desktop-data.js";
 import { resourceUrl } from "../resources-url.js";
 import { createWindowActions } from "./window-actions.js";
-import { initWindowEnvironment } from "./window-environment.js";
 import { initWindowInteractions } from "./window-interactions.js";
 import { initWindowTaskbar } from "./window-taskbar.js";
 import { setupContent } from "./content/content.js";
@@ -12,7 +11,6 @@ const windowsContainerE = document.getElementById('windows-container');
 const windowActions = createWindowActions(windowsContainerE);
 
 export function initWindowManager() {
-    initWindowEnvironment();
     setupContent(windowsContainerE);
     initWindowTaskbar(windowsContainerE, windowActions.toggleMinimized, windowActions.focusWindow);
     setupWindowDataManager(windowsContainerE, { spawnOrFocusWindow, clearAllWindows });

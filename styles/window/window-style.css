@@ -48,8 +48,7 @@
 }
 
 .window.window-maximized .window-icon {
-	transform: translate(.3cqh, .65cqh);
-	height: 1.25em;
+	height: 3.4cqh;
 }
 
 .window.window-maximized .window-title {
@@ -74,3 +73,10 @@
 }
 
 .active-window:not(.window-maximized)  { box-shadow: #0d062775 1cqh 1cqh; }
+
+.desktop {
+	.window.window-maximized .window-icon {
+		transform: translate(.3cqh, .65cqh);
+		height: 1.25em;
+	}
+}

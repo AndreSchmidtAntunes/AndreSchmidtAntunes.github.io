@@ -6,6 +6,12 @@
         "desktop-position": "2/1",
         "desktop-mobile-position": "2/3"
       },
+      "settings": {
+        "content": "desktop/settings",
+        "desktop-name": "settings.exe",
+        "desktop-position": "7/1",
+        "desktop-mobile-position": "6/1"
+      },
       "freeglut-renderer": {
         "content": "desktop/freeglut-renderer",
         "desktop-name": "cpp-3d-renderer.txt",

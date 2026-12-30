@@ -1,15 +1,14 @@
-import {IsPortrait, onOrientationChanged } from './utils.js'
+import { isPortrait, onOrientationChanged } from './utils.js'
 import { initWindowManager, spawnOrFocusWindow } from './window/window-manager.js'
 
-import { resourceUrl } from './resources-url.js'
+import {resourceUrl} from './resources-url.js'
 
-import { desktopData } from './desktop/desktop-data.js'
+import {desktopData} from './desktop/desktop-data.js'
 
 const iconsContainer = document.getElementById('desktop-icons-container');
 
 export async function initDesktopFeatures() {
     initDesktopIcons();
-    initDesktopClock();
 
     await Promise.all([
         initWindowManager(),
@@ -41,38 +40,8 @@ function decodeImage(image) {
 }
 
 onOrientationChanged(() => {
-    updateDesktopClock();
     updateDesktopIcons();
 });
-
-function initDesktopClock() {
-    updateDesktopClock();
-    const remaining = 1000 - new Date().getMilliseconds();
-
-    // wait until the next exact second to start a 1-second update loop of the current time
-    setTimeout(() => {
-        setInterval(() => updateDesktopClock(), 1000);
-    }, remaining);
-}
-
-function updateDesktopClock() {
-    let date = new Date();
-
-    function resolveTimeText(value) {
-        return (value <= 9 ? "0" : "") + value.toString();
-    }
-
-    let h = resolveTimeText(date.getHours())
-    let m = resolveTimeText(date.getMinutes())
-    let s = resolveTimeText(date.getSeconds())
-
-    let timeStr = h + ':' + m;
-
-    if (!IsPortrait())
-        timeStr += ':' + s;
-
-    document.getElementById('taskbar-clock-p').innerHTML = timeStr;
-}
 
 export function initDesktopIcons() {
 
@@ -207,17 +176,17 @@ export function initDesktopIcons() {
 
 function updateDesktopIcons() {
     const icons = Array.from(iconsContainer.querySelectorAll('.desktop-icon'));
-    const isPortrait = IsPortrait();
+    const mobile = isPortrait();
 
     for (const icon of icons) {
         const name = icon.dataset.name;
         const type = icon.dataset.type;
         
         if (type === 'windows') {
-            icon.style.gridArea = desktopData.windowGridPosition(name, isPortrait);
+            icon.style.gridArea = desktopData.windowGridPosition(name, mobile);
         }
         else { // 'links'
-            icon.style.gridArea = desktopData.linkGridPosition(name, isPortrait);
+            icon.style.gridArea = desktopData.linkGridPosition(name, mobile);
         }
     }
 

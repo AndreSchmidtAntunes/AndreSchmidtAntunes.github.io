@@ -7,7 +7,7 @@
     font-family: 'caskaydiaCove', monospace;
     background-color: transparent;
     color: var(--light-blue-grey);
-    
+    accent-color: var(--lighter-blue-grey);
     overflow-y: auto !important;
     -ms-overflow-y: auto !important;
     
@@ -214,4 +214,18 @@
     }
     
     &:hover { opacity: 0.8; }
+}
+
+.window-content fieldset {
+    border: solid 0.35cqh var(--light-blue-grey);
+    border-radius: 1cqh;
+    
+    padding: 1cqh;
+    
+    legend {
+        font-weight: bold;
+        padding-inline: 1cqh; 
+        margin-inline-start: 2cqh;
+        margin-inline-end: 1cqh;
+    }
 }

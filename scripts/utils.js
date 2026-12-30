@@ -1,13 +1,18 @@
-export function IsPortrait() { return document.body.classList.contains('mobile'); }
+export function isPortrait() { 
+    const hasMobile = document.body.classList.contains('mobile');
+    const hasDesktop = document.body.classList.contains('desktop');
+    if (!(hasMobile || hasDesktop)) return false;
+    return document.body.classList.contains('mobile'); 
+}
 
 export function onOrientationChanged(callback) {
-    let wasPortrait = IsPortrait();
+    let wasMobile = isPortrait();
 
     return onClassChange(document.body, () => {
-        const isPortrait = IsPortrait();
-        if (isPortrait !== wasPortrait) {
-            wasPortrait = isPortrait;
-            callback(isPortrait);
+        const isMobile = isPortrait();
+        if (isMobile !== wasMobile) {
+            wasMobile = isMobile;
+            callback(isMobile);
         }
     });
 }
@@ -36,7 +41,7 @@ const LOCAL_ATTRS = {
 
 const isLocal = url => !!url && !/^\s*([a-z][a-z\d+.-]*:|\/\/|#)/i.test(url);
 
-export function prependToPaths(container, prefix) {
+export function   prependToPaths(container, prefix) {
     const fix = url => isLocal(url) ? prefix + url.trim() : url;
 
     for (const [attr, tags] of Object.entries(LOCAL_ATTRS)) {

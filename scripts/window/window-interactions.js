@@ -1,4 +1,4 @@
-import { IsPortrait } from "../utils.js";
+import { isPortrait } from "../utils.js";
 
 const desktopScreenE = document.getElementById('screen');
 
@@ -29,7 +29,7 @@ function initDragElement(windowE, windowsContainerE, setActiveWindow) {
     }
 
     function dragMouseDown(e) {
-        if (IsPortrait())
+        if (isPortrait())
             return;
 
         element = this.parentWindow;
@@ -175,7 +175,7 @@ function initResizeElement(windowE, windowsContainerE) {
     function doDrag(e) {
         const desktopScreenRect = getDesktopScreenRect();
 
-        if (IsPortrait()) {
+        if (isPortrait()) {
             let pxHeight = startHeight + e.clientY - startY;
             let cqhHeight = (pxHeight / desktopScreenRect.height) * 100;
             element.style.height = cqhHeight + "cqh";
@@ -251,7 +251,7 @@ function initResizeElement(windowE, windowsContainerE) {
     function doDragInverse(e) {
         const desktopScreenRect = getDesktopScreenRect();
 
-        if (IsPortrait()) {
+        if (isPortrait()) {
             let pxHeight = startHeight + e.clientY - startY;
             let cqhHeight = (pxHeight / desktopScreenRect.height) * 100;
             element.style.height = cqhHeight + "cqh";
