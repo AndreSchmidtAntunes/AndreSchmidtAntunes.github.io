@@ -31,7 +31,8 @@
                 <div id="desktop">
                     <!-- Container for wallpaper and background props -->
                     <div id="wallpaper-container">
-                        <img width="250" height="210" id="wallpaper" data-startup-src="resources/images/desktop/wallpaper/desktop-bg-dithered.webp" alt="">
+                        <img width="250" height="210" class="wallpaper desktop-only" src="./resources/images/desktop/wallpaper/desktop-bg-with-app-sections.webp" alt="">
+                        <img width="250" height="210" class="wallpaper mobile-only" src="./resources/images/desktop/wallpaper/desktop-bg-with-app-sections-mobile.webp" alt="">
                     </div>
                 </div>
                 <div class="absolute-fill-parent">
@@ -48,9 +49,9 @@
                 <pre class="auto-scroll"><div id="windows-container" class="auto-scroll"></div></pre>
                 
                 <div id="screen-overlays">
-                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.55; z-index: 3;"    data-startup-src="resources/images/desktop/overlay-effect-vignett.webp" alt="">
-                    <img width="1250" height="1050" style="mix-blend-mode: color-burn; opacity: 0.02; z-index: 2;"  data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
-                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.015; z-index: 1;" data-startup-src="resources/images/desktop/overlay-effect.webp" alt="">
+                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.55; z-index: 3;"    src="./resources/images/desktop/overlay-effect-vignett.webp" alt="">
+                    <img width="1250" height="1050" style="mix-blend-mode: color-burn; opacity: 0.02; z-index: 2;"  src="./resources/images/desktop/overlay-effect.webp" alt="">
+                    <img width="1250" height="1050" style="mix-blend-mode: multiply; opacity: 0.015; z-index: 1;" src="./resources/images/desktop/overlay-effect.webp" alt="">
                 </div>
             </div> <!-- screen -->
         </div> <!-- screen-parent -->
@@ -61,7 +62,6 @@
             <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-turning-on-2.webp" alt="" id="img-90s-desk-pc-turning-on-2">
             <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-on.webp" data-initial-pc="on" alt="" id="img-90s-desk-pc-on">
             <button id="desk-pc-on-button" title="Power Button" aria-label="Turn computer on or off"></button>
-            <span id="desk-loading-status" class="desk-loading-status" role="status" aria-live="polite" hidden>Loading desk layers…</span>
         </div>
         
         <script>
@@ -98,7 +98,6 @@
 
                 updateDesktopClass(desktopQuery);
                 desktopQuery.addEventListener('change', updateDesktopClass);
-          
             })();
         </script>
     </div> <!-- body-container -->
