@@ -61,6 +61,21 @@ export function getFileExtension(path) {
     return dot > 0 ? filename.slice(dot + 1).toLowerCase() : '';
 }
 
+export function waitForClick(element) {
+    return new Promise(resolve => {
+        element.addEventListener('pointerup', resolve, { once: true });
+    });
+}
+
+export function waitForAnyClick(elements) {
+    return new Promise(resolve => {
+        const handler = (e) => {
+            elements.forEach(b => b.removeEventListener('pointerup', handler));
+            resolve(e);
+        };
+        elements.forEach(b => b.addEventListener('pointerup', handler));
+    });
+}
 
 // Wait for element resources to load
 

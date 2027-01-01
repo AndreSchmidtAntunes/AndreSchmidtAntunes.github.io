@@ -42,7 +42,6 @@ function getStoredState() {
 }
 
 export function setDesktopState(state, animate = true) {
-    if (!state) throw new Error('Desktop state is missing');
     if (!windowOperations) throw new Error('Window data manager is not initialized');
 
     windowOperations.clearAllWindows();

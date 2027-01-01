@@ -109,6 +109,20 @@
     overflow: visible;
 }
 
+.window-content button {
+    cursor: pointer;
+    
+    border: solid 0.35cqh var(--light-blue-grey);
+    border-radius: 1cqh;
+    padding-inline: 0.625em;
+    
+    font-size: .8em;
+    
+    &:hover {
+        color: var(--lighter-blue-grey);
+    }
+}
+
 .desktop .window-content .inline-frame {
     width: auto;
     height: auto;
@@ -219,7 +233,6 @@
 .window-content fieldset {
     border: solid 0.35cqh var(--light-blue-grey);
     border-radius: 1cqh;
-    
     padding: 1cqh;
     
     legend {
@@ -228,4 +241,9 @@
         margin-inline-start: 2cqh;
         margin-inline-end: 1cqh;
     }
+}
+
+.window-content .space-between-row {
+    display: flex;
+    justify-content: space-between;
 }

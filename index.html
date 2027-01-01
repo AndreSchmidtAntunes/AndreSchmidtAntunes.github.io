@@ -17,13 +17,16 @@
             "hljs/": "/scripts/highlight/es/" 
         }
     } </script>
-    
     <script type="text/javascript" src="scripts/jquery/jquery.js"></script>
     <script type="module" src="scripts/main.js"></script>
 </head>
 
 <body>  
-<div id="startup-screen" aria-hidden="true"></div>
+<div id="startup-screen" aria-hidden="true">
+    <button id="button-enable-site-audio">Enable Audio</button>
+<!--    <button id="button-reject-site-audio">continue without audio</button>-->
+</div>
+
 <div id="top-div" inert>
     <div class="body-container">
         <div id="screen-parent">
@@ -63,7 +66,6 @@
             <img width="2288" height="1832" data-src="resources/images/desk/90s-desk-pc-on.webp" data-initial-pc="on" alt="" id="img-90s-desk-pc-on">
             <button id="desk-pc-on-button" title="Power Button" aria-label="Turn computer on or off"></button>
         </div>
-        
         <script>
             (() => {
                 let pcIsOn = true;

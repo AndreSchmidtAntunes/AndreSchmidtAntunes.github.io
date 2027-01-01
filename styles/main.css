@@ -488,6 +488,43 @@ button:focus-visible {
 #img-90s-desk-pc-turning-on-2 { z-index: 1; }
 #img-90s-desk-pc-on { z-index: 0; }
 
+#startup-screen {
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	gap: 1em;
+	
+	#button-enable-site-audio, #button-reject-site-audio {
+		place-self: center;
+		cursor: pointer;
+		padding-block: .5em;
+		padding-inline: 1em;
+		
+		border-color: white;
+		color:white;
+		border-style: solid;
+		border-width: 2px;
+		font-family: 'caskaydiaCove', monospace;
+		
+		opacity: 0.75;
+		
+		&:hover {
+			opacity: 0.85;
+			scale: 1.05;
+		}
+		
+		display: none;
+	}
+	
+	#button-reject-site-audio {
+		opacity: 0.395;
+		
+		&:hover {
+			opacity: 0.55;
+		}
+	}
+}
+
 
 .mobile {
 	.desktop-only {

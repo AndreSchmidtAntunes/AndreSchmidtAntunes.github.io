@@ -1,21 +1,57 @@
 <meta data-name="window-title" content="Settings"/>
 <meta data-name="window-content-style" content="overflow: hidden; overflow-y: scroll !important;"/>
-<meta data-name="window-default-state" content="5 5 40 70"/>
-
+<meta data-name="window-default-state" content="5 5 40 72"/>
 
 <div id="settings" style="padding-inline: 2cqh" class="align-left">
     <h2>Settings</h2>
     <br>
+    
+    <!-- Checkboxes -->
     <input type="checkbox" id="checkbox-overlay-effects" checked>
-    <label for="checkbox-overlay-effects"><b>Screen Overlay Effect</b></label>
-    <br><br>
+    <label for="checkbox-overlay-effects"><b>Screen Overlay Effect</b></label><br>
+    <br>    
+    
+    <!-- Sliders -->
+    <div class="space-between-row">
+        <span>
+            <label for="range-master-volume"><b>Master Volume</b></label><br>
+            <input type="range" id="range-master-volume"> <span id="range-master-volume-value"></span><span>%</span>
+        </span>
+        <span>
+            <br>
+            <button id="button-reset-range-master-volume">Reset</button>
+        </span>
+    </div>
+    <br>
+    <div class="space-between-row">
+        <span>
+            <label for="range-pc-volume"><b>PC Volume</b></label><br>
+            <input type="range" id="range-pc-volume"> <span id="range-pc-volume-value"></span><span>%</span>
+        </span>
+        <span>
+            <br>
+            <button id="button-reset-range-pc-volume">Reset</button>
+        </span>    
+    </div>
+    <br>
+    <div class="space-between-row">
+        <span>
+            <label for="range-ambient-volume"><b>Ambient Volume</b></label><br>
+            <input type="range" id="range-ambient-volume"> <span id="range-ambient-volume-value"></span><span>%</span>
+        </span>
+        <span>
+            <br>
+            <button id="button-reset-range-ambient-volume">Reset</button>
+        </span>    
+    </div>
+    <br>
+    
+    <!-- Radios -->
     <fieldset> <legend>Clock Type</legend>
-        
         <span>
             <input type="radio" name="clock-type" value="hide" id="radio-clock-hide">
             <label for="radio-clock-hide">Hide</label><br>
         </span>
-
         <span class="desktop-only">
             <input type="radio" name="clock-type" value="small" id="radio-clock-small">
             <label for="radio-clock-small">Small</label> <br>
@@ -35,10 +71,30 @@
 </div>
 
 <script type="module">
-    import { initCheckbox, initRadios } from "./scripts/settings.js";
+    import { initCheckbox, initRadios, initRange } from "./scripts/settings.js";
     import { updateDesktopClock } from "./scripts/window/window-taskbar.js";
     import { isPortrait, onOrientationChanged } from "./scripts/utils.js";
+    
     initCheckbox(document.getElementById('checkbox-overlay-effects'), 'data-settings-checkbox-overlay-effects');
+    
+    initRange(
+        document.getElementById('range-master-volume'), 
+        'data-settings-range-master-volume', 
+        document.getElementById('range-master-volume-value'),
+        document.getElementById('button-reset-range-master-volume')
+    );
+    initRange(
+        document.getElementById('range-pc-volume'), 
+        'data-settings-range-pc-volume', 
+        document.getElementById('range-pc-volume-value'),
+        document.getElementById('button-reset-range-pc-volume')
+    );
+    initRange(
+        document.getElementById('range-ambient-volume'), 
+        'data-settings-range-ambient-volume', 
+        document.getElementById('range-ambient-volume-value'),
+        document.getElementById('button-reset-range-ambient-volume')
+    );
     
     // Initialise clock settings
     initRadios('clock-type', 'data-settings-radio-clock-type', updateDesktopClock);
