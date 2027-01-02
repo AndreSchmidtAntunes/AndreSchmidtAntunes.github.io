@@ -5,7 +5,7 @@ import { createWindowActions } from "./window-actions.js";
 import { initWindowInteractions } from "./window-interactions.js";
 import { initWindowTaskbar } from "./window-taskbar.js";
 import { setupContent } from "./content/content.js";
-import { setupWindowDataManager } from "./window-data-manager.js";
+import { setupWindowDataManager } from "./window-state-manager.js";
 
 const windowsContainerE = document.getElementById('windows-container');
 const windowActions = createWindowActions(windowsContainerE);

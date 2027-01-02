@@ -16,30 +16,6 @@ async function initializeDesktop() {
     
     try { await initDeskLayers(); } 
     catch (error) { console.error('Could not load the initial desk image:', error); }
-
-    const enableBtnE = document.querySelector('button#button-enable-site-audio');
-    const rejectBtnE = document.querySelector('button#button-reject-site-audio');
-    if (isAudioContextSuspended()) {
-        
-        if (enableBtnE) enableBtnE.style.display = 'block';
-        if (rejectBtnE) rejectBtnE.style.display = 'block';
-        
-        if (!rejectBtnE) {
-            await waitForClick(enableBtnE);
-            await audioContext.resume();
-        }
-        else {
-            const e = await waitForAnyClick([enableBtnE, rejectBtnE]);
-            if (e.currentTarget.id === 'button-enable-site-audio') {
-                await audioContext.resume();
-            }  
-        }
-
-    }
-    else {
-        enableBtnE?.remove();
-        rejectBtnE?.remove();
-    }
     
     try { await initDesktopFeatures(); } 
     catch (error) { console.error('Could not fully initialize the desktop:', error); }

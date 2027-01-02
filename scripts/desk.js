@@ -1,4 +1,4 @@
-import { setDesktopState } from "./window/window-data-manager.js";
+import { setDesktopState } from "./window/window-state-manager.js";
 import { loadDeskImages } from "./desk-layer-loader.js";
 import { waitForAnimation } from "./desk-animation.js";
 import { createAudioChannel } from "./audio-manager.js";
@@ -55,17 +55,14 @@ export async function initDeskLayers() {
         resourceUrl('audio/pc/running-loop/pc-sound-loop.m4a').href, 
         resourceUrl('audio/pc/running-loop/pc-sound-loop.opus').href, 
     ]);
-
-
+    
     onSettingsValueChanged('data-settings-range-pc-volume', ()=> {
         const value = parseFloat(document.body.dataset.settingsRangePcVolume)
         if (Number.isFinite(value)) pcAudio.volume = value / 100;
     })
     
-    
-    
     if (pc_is_on)
-        pcAudio.play('running', true);
+        pcAudio.play('running', true, 0.5);
 }
 
 export function loadRemainingDeskLayers() {
@@ -111,7 +108,7 @@ async function togglePcOn() {
             () => pcAudio.play('running', true) 
             : null;
         
-        pcAudio.play(audioName, false, onAudioEnd);
+        pcAudio.play(audioName, false, 0, onAudioEnd);
 
         if (await animationFinished && !pc_is_on) {
             setDesktopState({ }, false);

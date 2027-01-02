@@ -4,9 +4,9 @@ export const audioContext = new AudioContext();
 const masterGain = audioContext.createGain();
 masterGain.connect(audioContext.destination);
 
-const audioTypes = [ // most size-efficient first
+const audioTypes = [
     ['opus', 'audio/ogg; codecs="opus"'],
-    ['m4a',  'audio/mp4; codecs="mp4a.40.2"'], // assumes AAC-LC
+    ['m4a',  'audio/mp4; codecs="mp4a.40.2"'],
     ['mp3',  'audio/mpeg'],
     ['ogg',  'audio/ogg; codecs="vorbis"'],
     ['flac', 'audio/flac'],
@@ -15,10 +15,6 @@ const audioTypes = [ // most size-efficient first
 
 function setMasterVolume(value) {
     masterGain.gain.value = Math.min(1, Math.max(0, value));
-}
-
-export function getMasterVolume() {
-    return masterGain.gain.value;
 }
 
 export function createAudioChannel(name) {
@@ -47,7 +43,7 @@ export function createAudioChannel(name) {
             }
         },
 
-        play(trackName, loop = false, onended = null) {
+        play(trackName, loop = false, fadeIn= 0, onended = null, offset = 0, duration = undefined) {
             if (!this.buffers[trackName]) 
                 throw new Error(`Tried to play unknown track "${trackName}" in channel "${this.name}".`);
 
@@ -60,10 +56,22 @@ export function createAudioChannel(name) {
             
             bufferSource.connect(gainNode);
             bufferSource.onended = onended;
-
-            this.source = bufferSource;
             
-            this.source.start();
+            const now = audioContext.currentTime;
+
+            if (fadeIn > 0) {
+                gainNode.gain.cancelScheduledValues(now);
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(gainNode.gain.value, now + fadeIn);
+            }
+            
+            if (isLocked()) {
+                lockedPlayRequests.push({ channel: this, trackName, loop, onended, offset, duration, time: Date.now() });
+            }
+            else {
+                this.source = bufferSource;
+                this.source.start(now, offset, duration);
+            }
         },
 
         get volume() {
@@ -98,3 +106,39 @@ onSettingsValueChanged('data-settings-range-master-volume', ()=> {
     const value = parseFloat(document.body.dataset.settingsRangeMasterVolume)
     if (Number.isFinite(value)) setMasterVolume (value / 100);
 })
+
+let lockedPlayRequests = [];
+
+export function isLocked() {
+    return audioContext.state !== "running";
+}
+
+function unlockAudio() {
+    if (audioContext.state === "running") return;
+    if (navigator.userActivation?.isActive) {
+        audioContext.resume().then(()=> {
+            const dateNow = Date.now();
+            for (const { channel, trackName, loop, onended, offset, duration, time } of lockedPlayRequests) {
+                const elapsed = (dateNow - time) / 1000;
+                const totalOffset = offset + elapsed;
+                const remainingDuration = duration > 0 ? Math.max(0, duration - elapsed) : 0;
+                channel.play(trackName, loop, onended, totalOffset, remainingDuration);
+            }
+
+            lockedPlayRequests = [];
+            cleanup();
+        });
+    }
+}
+
+function cleanup() {
+    for (const t of ["pointerdown", "mousedown", "touchend", "keydown", "click"])
+        window.removeEventListener(t, unlockAudio, true);
+}
+
+function awaitAudioUnlock() {
+    for (const t of ["pointerdown", "mousedown", "touchend", "keydown", "click"])
+        window.addEventListener(t, unlockAudio, { capture: true, passive: true });
+}
+
+if (isLocked()) awaitAudioUnlock();
