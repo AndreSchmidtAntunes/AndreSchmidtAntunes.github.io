@@ -60,10 +60,10 @@
     align-items: center;
     text-align: center;
     align-self: center;
-    border: none; 
+    border: none !important; 
     overflow: visible;
     padding: 1.2cqh; 
-    border-radius: 5cqh; 
+    border-radius: 5cqh !important; 
     background: var(--orange); 
     color: var(--bg); 
     font-size: calc(3cqh * var(--site-zoom, 1));
@@ -71,6 +71,11 @@
     cursor: pointer; 
     margin-top: 7cqh; 
     margin-bottom: 1.25cqh;
+    
+    &:hover {
+        color: var(--bg) !important;
+        scale: 1.05;
+    }
 }
 
 .window-content.preview-maximized .toggle-video-button { 

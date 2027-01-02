@@ -137,10 +137,11 @@ pre:has(>code.hljs) {
 	border-radius: 1cqh !important;
 	color: var(--hljs-theme-color) !important;
 	border: 2px solid #5c6370 !important;
+	padding-inline:0 !important;
 }
 
 .hljs-copy-button[data-copied="true"] {
 	font-weight: 500;
 	color: #5c6370 !important;
-	padding-inline: 0.5rem !important;
+	padding-inline: 0.35rem !important;
 }

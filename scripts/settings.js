@@ -5,7 +5,7 @@ let defaultSettings = {};
 export function initSettings() {
     initStoredValue('data-settings-checkbox-overlay-effects', isPortrait() ? "false" : "true");
 
-    initStoredValue('data-settings-range-master-volume', '75');
+    initStoredValue('data-settings-range-master-volume', '35');
     initStoredValue('data-settings-range-pc-volume', '30');
     initStoredValue('data-settings-range-ambient-volume', '35');
     
